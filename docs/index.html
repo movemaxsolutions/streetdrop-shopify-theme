@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STREET SYNDICATE // CYBER-BRUTALIST ARCHIVE</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Age Verification Overlay Panel -->
+  <div id="age-gateway" class="age-verifier-overlay">
+    <div class="age-verifier-card">
+      <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -0.04em; margin-bottom: 1.5rem; text-transform: uppercase;">
+        IDENTITY<br><span class="text-outline-glitch" style="-webkit-text-stroke: 1px var(--color-primary);">REQUIRED</span>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2.5rem; letter-spacing: 0.02em;">
+        ARE YOU 18 YEARS OR OLDER TO ENTER THE STREET SYNDICATE ARCHIVES?
+      </p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <button class="btn btn-primary" onclick="verifyAge(true)">[ YES / ENTER ]</button>
+        <button class="btn btn-outline" onclick="verifyAge(false)">[ NO / LEAVE ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom follow cursor nodes -->
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-ring"></div>
+  <div id="cursor-coord">X: 0 | Y: 0</div>
+
+  <!-- Preview Console Toggler -->
+  <div class="vip-mode-toggle-bar">
+    <span style="font-family: var(--font-mono); font-size: 0.72rem; font-weight:700; color: var(--color-primary); margin-right: 0.5rem;">[PREVIEW CONSOLE]</span>
+    <button class="vip-toggle-btn active" id="toggle-site-view">STOREFRONT LIVE</button>
+    <button class="vip-toggle-btn" id="toggle-lock-view">VIP LOCK SCREEN</button>
+  </div>
+
+  <!-- Announcement Ticker -->
+  <div class="announcement-bar">
+    <div class="marquee-content">
+      <span>VIP MEMBERS CHECKOUT KEY SENT VIA SMS</span>
+      <span>•</span>
+      <span>FREE WORLDWIDE SHIPPING OVER $150</span>
+      <span>•</span>
+      <span>LIMITED EDITION PIECES // CYBER COLLECTION 01</span>
+      <span>•</span>
+      <span>NO RESTOCKS ON SOLD OUT ITEMS</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        STREET<span>SYNDICATE</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active" data-translate="home">HOME</a></li>
+          <li class="mega-menu-trigger">
+            <a href="collection.html"><span data-translate="shop_all">SHOP ALL</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 3px;"></i></a>
+            <div class="mega-menu">
+              <div>
+                <div class="mega-menu-col-title" data-translate="shop_all">SHOP ALL</div>
+                <ul class="mega-menu-links">
+                  <li><a href="collection.html">ALL RELEASES</a></li>
+                  <li><a href="collection.html">OUTERWEAR // JACKETS</a></li>
+                  <li><a href="collection.html">TOPS // HOODIES & TEES</a></li>
+                  <li><a href="collection.html">BOTTOMS // CARGO PANTS</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="mega-menu-col-title">INFORMATION</div>
+                <ul class="mega-menu-links">
+                  <li><a href="about.html" data-translate="manifesto">MANIFESTO</a></li>
+                  <li><a href="blog.html">BLOG ARCHIVES</a></li>
+                  <li><a href="faq.html">FAQ BOARD</a></li>
+                  <li><a href="contact.html" data-translate="communications">COMMUNICATIONS</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu-promo">
+                <div>
+                  <div class="edit-coord" style="margin-bottom: 0.5rem;">[ LIVE DROP ]</div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem;">CYBER CAPSULE 01</h4>
+                  <p style="font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.4; font-family: var(--font-body);">Secure high-density canvas textures and soft washed cotton fleece before locking.</p>
+                </div>
+                <a href="product.html?id=1" class="btn btn-primary btn-full" style="font-size: 0.75rem; padding: 0.6rem 0; margin-top: 1rem;" data-translate="explore">EXPLORE RELEASES</a>
+              </div>
+            </div>
+          </li>
+          <li><a href="product.html?id=1" data-translate="hot_drop">HOT DROP</a></li>
+          <li><a href="about.html" data-translate="manifesto">MANIFESTO</a></li>
+          <li><a href="contact.html" data-translate="communications">COMMUNICATIONS</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-icon-btn" id="search-toggle-btn" style="margin-right: 1.5rem;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div class="header-icon" id="cart-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge-count" style="display: none;">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Predictive Search Panel -->
+  <div id="predictive-search" class="predictive-search-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <span class="edit-coord">[ SECURE ARCHIVE DATABASE ]</span>
+      <button id="search-close-btn" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <input type="text" id="predictive-search-input" class="search-input-field" data-translate="search_placeholder" placeholder="TYPE SEARCH MATRIX...">
+    <div id="search-results-list" class="predictive-results"></div>
+  </div>
+
+  <!-- Cinematic Full-Width Hero Section -->
+  <section class="hero-banner-full" style="background-image: url('assets/lookbook.png');">
+    <div class="hero-banner-overlay"></div>
+    <div class="laser-line"></div>
+    
+    <div class="container hero-banner-content">
+      <!-- HUD view corners brackets frame -->
+      <div class="hud-corners">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+      </div>
+
+      <div class="hero-system-log" style="justify-content: center; margin-bottom: 2rem;">
+        <div class="system-dot"></div>
+        <span>SYSTEM: ONLINE // TOKYO ARCHIVE [35.6580° N, 139.7016° E]</span>
+      </div>
+      <h1>Muted Tones.<br><span class="text-outline-glitch">Meticulous Cuts.</span></h1>
+      <p>A collection of high-density canvas textures, soft washed cotton fleece, and natural tones. Designed in Tokyo, engineered for structural luxury.</p>
+      
+      <!-- Countdown timer -->
+      <div class="countdown-box" id="countdown">
+        <div class="countdown-item">
+          <span class="countdown-number" id="days">03</span>
+          <span class="countdown-label">DAYS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours">06</span>
+          <span class="countdown-label">HOURS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="mins">00</span>
+          <span class="countdown-label">MINS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="secs">00</span>
+          <span class="countdown-label">SECS</span>
+        </div>
+      </div>
+
+      <div class="hero-actions-row">
+        <a href="collection.html" class="btn btn-primary" data-translate="explore">EXPLORE RELEASES</a>
+        <a href="about.html" class="btn btn-outline" data-translate="manifesto">THE MANIFESTO</a>
+      </div>
+      
+      <!-- Hero Slideshow Dots -->
+      <div class="hero-slideshow-dots">
+        <button class="slideshow-dot active" onclick="setHeroSlide(0)"></button>
+        <button class="slideshow-dot" onclick="setHeroSlide(1)"></button>
+        <button class="slideshow-dot" onclick="setHeroSlide(2)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Grid Section -->
+  <section class="container">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000;">CAPSULE 01 // VOLT</span>
+        <h2 class="section-title">THE SEASONAL RELEASES // <span>01</span></h2>
+      </div>
+      <a href="collection.html" class="btn btn-outline">VIEW ALL DROPS</a>
+    </div>
+
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-card-image-wrapper">
+          <span class="product-card-meta">
+            <span class="serial-badge">SD-01-HDE</span>
+          </span>
+          <img src="assets/cyber_hoodie.png" alt="CYBER HEAVYWEIGHT HOODIE">
+          
+          <!-- Variant Selector Hover Drawer -->
+          <div class="product-card-overlay">
+            <div class="size-selector-title">QUICK SIZE ADD</div>
+            <div class="size-selector-options">
+              <div class="size-option-btn" onclick="addToCart(1, 1, 'S')">S</div>
+              <div class="size-option-btn" onclick="addToCart(1, 1, 'M')">M</div>
+              <div class="size-option-btn" onclick="addToCart(1, 1, 'L')">L</div>
+              <div class="size-option-btn" onclick="addToCart(1, 1, 'XL')">XL</div>
+            </div>
+            <div class="quick-action-buttons">
+              <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=1'">DETAILS</button>
+              <button class="btn btn-outline" onclick="openQuickView(1)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <span class="product-vendor">STREET SYNDICATE</span>
+          <h3 class="product-title-link"><a href="product.html?id=1">CYBER HEAVYWEIGHT HOODIE</a></h3>
+          <div class="product-price-row">$120.00</div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-card-image-wrapper">
+          <span class="product-card-meta">
+            <span class="serial-badge">SD-01-TEE</span>
+          </span>
+          <img src="assets/cyber_tee.png" alt="GLITCH GRAPHIC TEE">
+          
+          <!-- Variant Selector Hover Drawer -->
+          <div class="product-card-overlay">
+            <div class="size-selector-title">QUICK SIZE ADD</div>
+            <div class="size-selector-options">
+              <div class="size-option-btn" onclick="addToCart(2, 1, 'M')">M</div>
+              <div class="size-option-btn" onclick="addToCart(2, 1, 'L')">L</div>
+              <div class="size-option-btn" onclick="addToCart(2, 1, 'XL')">XL</div>
+            </div>
+            <div class="quick-action-buttons">
+              <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=2'">DETAILS</button>
+              <button class="btn btn-outline" onclick="openQuickView(2)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <span class="product-vendor">STREET SYNDICATE</span>
+          <h3 class="product-title-link"><a href="product.html?id=2">GLITCH GRAPHIC TEE</a></h3>
+          <div class="product-price-row">$65.00 <span class="compare-price-tag">$85.00</span></div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-card-image-wrapper">
+          <span class="product-card-meta">
+            <span class="serial-badge">SD-01-CRG</span>
+          </span>
+          <img src="assets/cyber_cargo.png" alt="TACTICAL UTILITY PANTS">
+          
+          <!-- Variant Selector Hover Drawer -->
+          <div class="product-card-overlay">
+            <div class="size-selector-title">QUICK SIZE ADD</div>
+            <div class="size-selector-options">
+              <div class="size-option-btn" onclick="addToCart(3, 1, '30')">30</div>
+              <div class="size-option-btn" onclick="addToCart(3, 1, '32')">32</div>
+              <div class="size-option-btn" onclick="addToCart(3, 1, '34')">34</div>
+              <div class="size-option-btn" onclick="addToCart(3, 1, '36')">36</div>
+            </div>
+            <div class="quick-action-buttons">
+              <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=3'">DETAILS</button>
+              <button class="btn btn-outline" onclick="openQuickView(3)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <span class="product-vendor">STREET SYNDICATE</span>
+          <h3 class="product-title-link"><a href="product.html?id=3">TACTICAL UTILITY PANTS</a></h3>
+          <div class="product-price-row">$140.00</div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-card-image-wrapper">
+          <span class="product-card-meta">
+            <span class="serial-badge">SD-01-BMB</span>
+          </span>
+          <img src="assets/cyber_jacket.png" alt="METALLIC PUFFER JACKET">
+          
+          <!-- Variant Selector Hover Drawer -->
+          <div class="product-card-overlay">
+            <div class="size-selector-title">QUICK SIZE ADD</div>
+            <div class="size-selector-options">
+              <div class="size-option-btn" onclick="addToCart(4, 1, 'S')">S</div>
+              <div class="size-option-btn" onclick="addToCart(4, 1, 'M')">M</div>
+              <div class="size-option-btn" onclick="addToCart(4, 1, 'L')">L</div>
+              <div class="size-option-btn" onclick="addToCart(4, 1, 'XL')">XL</div>
+            </div>
+            <div class="quick-action-buttons">
+              <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=4'">DETAILS</button>
+              <button class="btn btn-outline" onclick="openQuickView(4)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="product-card-footer">
+          <span class="product-vendor">STREET SYNDICATE</span>
+          <h3 class="product-title-link"><a href="product.html?id=4">METALLIC PUFFER JACKET</a></h3>
+          <div class="product-price-row">$185.00 <span class="compare-price-tag">$220.00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fabric Specifications Archive Grid -->
+  <section class="container" style="margin-top: 8rem; margin-bottom: 8rem;">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">ENGINEERING SPECIFICATIONS</span>
+        <h2 class="section-title">THE ARCHIVAL CORE SPECS // <span>02</span></h2>
+      </div>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="spec-number">01</div>
+        <h3 class="spec-title">HIGH-DENSITY loops</h3>
+        <p class="spec-text">Pre-shrunk 450GSM loopback cotton fleece. Engineered for structural luxury, comfortable weight, and boxy silhouette drape structures.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-number">02</div>
+        <h3 class="spec-title">SULPHUR DYE BLEND</h3>
+        <p class="spec-text">Custom pigment washed wash-process. Creates unique weathered edge highlights, vintage dark-charcoal tones, and soft broken-in aesthetics.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-number">03</div>
+        <h3 class="spec-title">TACTICAL GEAR</h3>
+        <p class="spec-text">Matte black carbon steel buckles, industrial gear webbing, nylon utility bands, and custom metal D-rings for modular attachments.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-number">04</div>
+        <h3 class="spec-title">TOKYO GRID BLENDS</h3>
+        <p class="spec-text">Patterns drafted in Shibuya, Tokyo. Manufactured under strict artisanal guidelines in small-batch runs to avoid mass-waste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metropolis Editorial Split Gallery -->
+  <section class="container" style="margin-top: 8rem; margin-bottom: 8rem;">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">METROPOLIS EDITORIAL // S01</span>
+        <h2 class="section-title">THE TOKYO GRID LOOKS // <span>03</span></h2>
+      </div>
+    </div>
+    
+    <div class="editorial-split-gallery">
+      <!-- Left Visual Panel -->
+      <div class="editorial-panel" style="background-image: url('assets/hero.png');">
+        <div class="editorial-gradient-overlay"></div>
+        <div class="editorial-panel-meta">
+          <span class="edit-coord">// SHIBUYA_DISTRICT_35.6580°N</span>
+          <h3 class="edit-header">ARCHITECTURAL SHADOWS</h3>
+          <p class="edit-text">Structured heavyweight layers blending naturally with raw concrete backdrops and neon light matrices. Designed for structural volume.</p>
+          <a href="collection.html" class="btn btn-outline" style="align-self: flex-start; padding: 0.85rem 1.5rem; font-size: 0.75rem;">INSPECT LOOKBOOK</a>
+        </div>
+      </div>
+
+      <!-- Right Visual Panel -->
+      <div class="editorial-panel" style="background-image: url('assets/hero_earthy.png');">
+        <div class="editorial-gradient-overlay"></div>
+        <div class="editorial-panel-meta">
+          <span class="edit-coord">// HARAJUKU_CORRIDOR_139.7016°E</span>
+          <h3 class="edit-header">OUTLAW CANVAS</h3>
+          <p class="edit-text">Pigment-washed carbon textures designed to weather over time. Engineered cuts for modular mobility in the metropolitan grid.</p>
+          <a href="collection.html" class="btn btn-outline" style="align-self: flex-start; padding: 0.85rem 1.5rem; font-size: 0.75rem;">VIEW ACTIVE PIECES</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Big Statement Banner -->
+  <section class="statement-banner">
+    <div class="container">
+      <div class="statement-text">NO MERCY ON THE GRID.</div>
+      <p style="color: var(--color-primary); font-family: var(--font-mono); font-size: 1rem; font-weight: 600; letter-spacing: 0.15em;">STREET SYNDICATE EDITORIAL // MUTED ESSENTIALS</p>
+    </div>
+  </section>
+
+  <!-- Editorial interactive section with HOTSPOTS -->
+  <section class="container lookbook-editorial-grid">
+    <div class="lookbook-left-content">
+      <span class="badge badge-danger" style="margin-bottom: 1rem; background-color: var(--color-primary); color: #000;">CLOTHING SPECIFICATIONS</span>
+      <h3>Structural Layers.</h3>
+      <p>Click on the interactive hotspots on the model lookbook layout to inspect the exact streetwear layers and materials worn. Designed with structural silhouettes, customized dye blends, and premium hardware detailing.</p>
+      <a href="collection.html" class="btn btn-outline">SHOP THE RELEASES</a>
+    </div>
+
+    <!-- Model image with hotspots -->
+    <div class="lookbook-interactive-wrapper">
+      <img src="assets/lookbook1_earthy.png" alt="Editorial model posing">
+      
+      <!-- Hotspot 1 (Hoodie) -->
+      <div class="lookbook-hotspot" style="top: 35%; left: 50%;" data-target="hotspot-hoodie-card"></div>
+      <div class="hotspot-popover" id="hotspot-hoodie-card" style="top: 35%; left: 50%;">
+        <div class="popover-title">CYBER HEAVYWEIGHT HOODIE</div>
+        <div class="popover-price">$120.00</div>
+        <button class="btn btn-primary btn-full" onclick="addToCart(1, 1)" style="padding: 0.5rem 1rem; font-size: 0.75rem;">QUICK ADD TO BAG</button>
+      </div>
+
+      <!-- Hotspot 2 (Cargo Pants) -->
+      <div class="lookbook-hotspot" style="top: 75%; left: 45%;" data-target="hotspot-cargo-card"></div>
+      <div class="hotspot-popover" id="hotspot-cargo-card" style="top: 75%; left: 45%;">
+        <div class="popover-title">TACTICAL UTILITY PANTS</div>
+        <div class="popover-price">$140.00</div>
+        <button class="btn btn-primary btn-full" onclick="addToCart(3, 1)" style="padding: 0.5rem 1rem; font-size: 0.75rem;">QUICK ADD TO BAG</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Shibuya System Console -->
+  <section class="container" style="margin-top: 8rem; margin-bottom: 8rem;">
+    <div class="system-console-grid">
+      <!-- Left Side: Terminal Log Feed -->
+      <div class="console-panel">
+        <div class="console-panel-header">
+          <span class="console-dot green"></span>
+          <span class="console-title">[LIVE_DROP_FEED // CODESET_X9]</span>
+        </div>
+        <div class="console-feed-body" id="live-console-feed">
+          <div class="feed-line">[16:54:12 JST] SYSTEM ONLINE // SHIBUYA GATEWAY v1.1</div>
+          <div class="feed-line">[16:54:30 JST] DECRYPTING CYBER DATA ARCHIVES...</div>
+          <div class="feed-line green-text">[16:55:01 JST] ACCESS KEY VERIFIED FOR USER_09X4</div>
+          <div class="feed-line">[16:55:12 JST] CYBER HOODIE SECURED BY PORT_8000</div>
+          <div class="feed-line blue-text">[16:55:40 JST] BROADCASTING TOKYO UNDERGROUND SIGNAL // 128BPM</div>
+        </div>
+      </div>
+
+      <!-- Right Side: Shibuya Audio Selector -->
+      <div class="console-panel">
+        <div class="console-panel-header">
+          <span class="console-dot blue"></span>
+          <span class="console-title">[SHIBUYA_AUDIO_DECK // TAPE_SELECTOR]</span>
+        </div>
+        <div class="console-deck-body">
+          <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; font-family: var(--font-mono);">SELECT THE CURRENT TAPE DECK SOUNDTRACK FREQUENCY:</p>
+          
+          <div class="track-row active" onclick="switchTrack('SHIBUYA UNDERGROUND', '128BPM // TECHNO', 0)">
+            <div class="track-index">01</div>
+            <div class="track-name-desc">
+              <span class="track-name">SHIBUYA UNDERGROUND</span>
+              <span class="track-desc">Heavy industrial techno beats, Tokyo sub-bass drive.</span>
+            </div>
+            <i class="fa-solid fa-volume-high track-play-indicator"></i>
+          </div>
+
+          <div class="track-row" onclick="switchTrack('NEON GRID DISTRICT', '98BPM // CHILLWAVE', 1)">
+            <div class="track-index">02</div>
+            <div class="track-name-desc">
+              <span class="track-name">NEON GRID DISTRICT</span>
+              <span class="track-desc">Retro-synth chords, glitch echoes, architectural drone.</span>
+            </div>
+            <i class="fa-solid fa-play track-play-indicator"></i>
+          </div>
+
+          <div class="track-row" onclick="switchTrack('ROPPONGI STATIC FEED', '140BPM // BREAKBEATS', 2)">
+            <div class="track-index">03</div>
+            <div class="track-name-desc">
+              <span class="track-name">ROPPONGI STATIC FEED</span>
+              <span class="track-desc">Aggressive breakbeat loops, CRT audio noise, raw energy.</span>
+            </div>
+            <i class="fa-solid fa-play track-play-indicator"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Section -->
+  <section class="lookbook-carousel-section">
+    <div class="container">
+      <h2 style="font-size: 3rem; margin-bottom: 3rem; color: #fff; font-style: italic;">Metropolis Visuals // Season 01</h2>
+      
+      <div class="lookbook-carousel-inner">
+        <div class="lookbook-carousel-item">
+          <img src="assets/lookbook1_earthy.png" alt="Look 1">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// OUTLAW SAGE</span>
+            <div class="carousel-title">LOOK 01</div>
+          </div>
+        </div>
+        <div class="lookbook-carousel-item">
+          <img src="assets/lookbook.png" alt="Look 2">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// ARCHITECTURAL SHADOWS</span>
+            <div class="carousel-title">LOOK 02</div>
+          </div>
+        </div>
+        <div class="lookbook-carousel-item">
+          <img src="assets/lookbook2_earthy.png" alt="Look 3">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// LUXURY LEATHERS</span>
+            <div class="carousel-title">LOOK 03</div>
+          </div>
+        </div>
+        <div class="lookbook-carousel-item">
+          <img src="assets/hero_earthy.png" alt="Look 4">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// QUILTED DETAILS</span>
+            <div class="carousel-title">LOOK 04</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before/After Texture Comparison Slider -->
+  <section class="container before-after-slider-container">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">FABRIC EVOLUTION // TEXTURE COMPARISON</span>
+        <h2 class="section-title">WASHED COTTON VS RAW DENIM // <span>04</span></h2>
+      </div>
+    </div>
+    <div class="before-after-wrapper">
+      <img src="assets/lookbook.png" class="slider-img" alt="Raw Texture">
+      <img src="assets/lookbook2_earthy.png" class="slider-img slider-img-after" alt="Washed Texture">
+      <div class="slider-bar"></div>
+      <div class="slider-handle"></div>
+    </div>
+  </section>
+
+  <!-- Shibuya Gear Customizer Matrix -->
+  <section class="container" style="margin-top: 8rem; margin-bottom: 8rem;">
+    <div class="section-header">
+      <div>
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">GEAR BUILDER</span>
+        <h2 class="section-title">SHIBUYA GEAR SELECTOR MATRIX // <span>03</span></h2>
+      </div>
+    </div>
+    
+    <div class="gear-matrix-layout">
+      <!-- Controls Pane -->
+      <div class="gear-matrix-controls">
+        <div class="gear-control-group">
+          <h4 class="gear-group-title">LAYER 01 // UPPER SHELL</h4>
+          <div class="gear-options-stack">
+            <div class="gear-option-btn active" data-type="upper" data-id="1" data-price="120" data-gsm="450" data-img="assets/cyber_hoodie.png" onclick="selectGear('upper', this)">
+              <span class="gear-opt-name">CYBER HEAVYWEIGHT HOODIE</span>
+              <span class="gear-opt-meta">$120.00 // 450GSM</span>
+            </div>
+            <div class="gear-option-btn" data-type="upper" data-id="2" data-price="65" data-gsm="240" data-img="assets/cyber_tee.png" onclick="selectGear('upper', this)">
+              <span class="gear-opt-name">GLITCH GRAPHIC TEE</span>
+              <span class="gear-opt-meta">$65.00 // 240GSM</span>
+            </div>
+            <div class="gear-option-btn" data-type="upper" data-id="4" data-price="185" data-gsm="500" data-img="assets/cyber_jacket.png" onclick="selectGear('upper', this)">
+              <span class="gear-opt-name">METALLIC PUFFER JACKET</span>
+              <span class="gear-opt-meta">$185.00 // 500GSM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gear-control-group" style="margin-top: 2.5rem;">
+          <h4 class="gear-group-title">LAYER 02 // LOWER SHELL</h4>
+          <div class="gear-options-stack">
+            <div class="gear-option-btn active" data-type="lower" data-id="3" data-price="140" data-gsm="350" data-img="assets/cyber_cargo.png" onclick="selectGear('lower', this)">
+              <span class="gear-opt-name">TACTICAL UTILITY PANTS</span>
+              <span class="gear-opt-meta">$140.00 // 350GSM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Blueprint Frame -->
+      <div class="gear-matrix-preview">
+        <div class="hud-corners">
+          <div class="hud-corner top-left"></div>
+          <div class="hud-corner top-right"></div>
+          <div class="hud-corner bottom-left"></div>
+          <div class="hud-corner bottom-right"></div>
+        </div>
+        
+        <div class="gear-preview-header">
+          <span>SYSTEM: DETECTING GEAR COMBINATION</span>
+          <span id="gear-active-stats">TOTAL: $260.00 // 800GSM</span>
+        </div>
+        
+        <div class="gear-preview-split">
+          <div class="gear-preview-pane">
+            <span class="gear-pane-label">UPPER_SHELL</span>
+            <img id="gear-upper-img" src="assets/cyber_hoodie.png" alt="Upper Preview">
+          </div>
+          <div class="gear-preview-pane" style="border-left: 1px solid var(--color-border);">
+            <span class="gear-pane-label">LOWER_SHELL</span>
+            <img id="gear-lower-img" src="assets/cyber_cargo.png" alt="Lower Preview">
+          </div>
+        </div>
+
+        <div class="gear-preview-footer">
+          <button class="btn btn-primary btn-full" onclick="addGearBundle()">SECURE FULL COMBINATION // ADD BUNDLE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Lockbox Decryptor Board -->
+  <section class="container" style="margin-top: 8rem; margin-bottom: 8rem;">
+    <div class="decryptor-layout" id="interactive-decryptor-box">
+      <!-- Console display screen -->
+      <div class="decryptor-screen-side">
+        <div class="decryptor-screen-inner">
+          <div class="screen-glitch-text" id="decryptor-status-screen">
+            [ALERT: CLASSIFIED ARCHIVES DETECTED]<br>
+            STATUS: SYSTEM LOCKED // DATA ENCRYPTED<br>
+            INPUT VIP ACCESS CODE PIN MATRIX TO REVEAL CLASSIFIED DROP ARCHIVE...
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-text-muted); margin-top: 2rem;">
+            [ DEMO PIN DECRYPT CODE: <span style="color: var(--color-primary); font-weight:600;">SAGEKEY01</span> ]
+          </p>
+        </div>
+      </div>
+
+      <!-- Keypad interface -->
+      <div class="decryptor-keypad-side" id="decryptor-keypad-container">
+        <div class="keypad-grid">
+          <div class="keypad-btn" onclick="pressKeypad('S')">S</div>
+          <div class="keypad-btn" onclick="pressKeypad('A')">A</div>
+          <div class="keypad-btn" onclick="pressKeypad('G')">G</div>
+          <div class="keypad-btn" onclick="pressKeypad('E')">E</div>
+          <div class="keypad-btn" onclick="pressKeypad('K')">K</div>
+          <div class="keypad-btn" onclick="pressKeypad('Y')">Y</div>
+          <div class="keypad-btn" onclick="pressKeypad('0')">0</div>
+          <div class="keypad-btn" onclick="pressKeypad('1')">1</div>
+          <div class="keypad-btn span-all-clear" onclick="pressKeypad('CLR')">CLR</div>
+          <div class="keypad-btn span-all-enter" onclick="pressKeypad('EXEC')">EXECUTE DECRYPT</div>
+        </div>
+      </div>
+
+      <!-- Secret Archive Product (Initially hidden) -->
+      <div class="decryptor-secret-side" id="decryptor-secret-product" style="display: none;">
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-accent); color: #000; font-family: var(--font-mono); font-size: 0.65rem;">CLASSIFIED DROP REVEALED</span>
+        <h3 style="font-size: 2.2rem; color: #fff; line-height: 1.1; margin-bottom: 0.5rem; font-family: var(--font-display); font-weight: 800;">[ SECRET TACTICAL SLING ]</h3>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.5rem; line-height: 1.5;">
+          Artisanal heavyweight ripstop nylon reconstruction bag. Custom coordinates print design, dual lock-down tech buckles. Unlocked for VIP members only.
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1.5rem; font-weight:700;">$90.00</div>
+        <button class="btn btn-primary" onclick="addToCart(1, 1, 'OS', 'Black'); alert('SECRET RECON SLING ADDED TO BAG!');">ADD CLASSIFIED ITEM TO BAG</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Signup -->
+  <section class="container">
+    <div class="newsletter-section">
+      <div class="newsletter-grid">
+        <div>
+          <h2>The Private Drops</h2>
+          <p>Subscribe to receive SMS notifications when our seasonal runs drop. Members get private access pins 1 hour before the public release.</p>
+        </div>
+        <div>
+          <form class="newsletter-form" id="news-form">
+            <input type="email" placeholder="YOUR EMAIL ADDRESS" required>
+            <button type="submit" class="btn btn-primary">JOIN VIP ARCHIVE</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <a href="index.html" class="logo" style="font-size: 3rem;">STREET<span>SYNDICATE</span></a>
+          <p style="color: var(--color-text-muted); margin-top: 1.5rem; max-width: 380px; font-size: 0.95rem; line-height: 1.6;">
+            A premium, high-density editorial theme built for Shopify brands. Structural design layouts, responsive code, and minimalist typography.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">ARCHIVES</h4>
+          <ul class="footer-links">
+            <li><a href="collection.html">ALL RELEASES</a></li>
+            <li><a href="collection.html">OUTERWEAR</a></li>
+            <li><a href="collection.html">TOPS // TEES</a></li>
+            <li><a href="collection.html">BOTTOMS // CARGO</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">SUPPORT</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">COMMUNICATIONS</a></li>
+            <li><a href="about.html">MANIFESTO</a></li>
+            <li><a href="#">SHIPPING INFO</a></li>
+            <li><a href="#">VIP FAQ BOARD</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Enhanced Live status & Settings Metadata Dashboard -->
+      <div class="footer-meta-row">
+        <div class="footer-meta-item">
+          <span class="dot-live"></span>
+          <span>SYSTEM STATUS: SHIBUYA_GATEWAY // ONLINE</span>
+        </div>
+        <div class="footer-meta-item">
+          <span>REGION: WORLDWIDE // CURRENCY: USD ($)</span>
+        </div>
+        <div class="footer-meta-item">
+          <span data-translate="communications">COMMUNICATIONS</span>:
+          <select class="language-select-dropdown" style="margin-left: 0.5rem; border: 1px solid var(--color-border); background: #000; color: #fff; font-family: var(--font-mono); font-size: 0.7rem;">
+            <option value="EN">EN (ENGLISH)</option>
+            <option value="FR">FR (FRANÇAIS)</option>
+            <option value="IT">IT (ITALIANO)</option>
+            <option value="DE">DE (DEUTSCH)</option>
+            <option value="ES">ES (ESPAÑOL)</option>
+          </select>
+        </div>
+        <div class="footer-meta-item">
+          <span>LATENCY: 12MS // FPS: 60.00</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 STREET SYNDICATE THEME. ALL RIGHTS RESERVED.</div>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-discord"></i></a>
+          <button class="scroll-apex-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">[ SCROLL TO APEX ]</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Promo Popup Overlay Box -->
+  <div id="promo-popup" class="promo-popup-overlay">
+    <div class="promo-popup-card">
+      <span class="promo-popup-close" onclick="closePromoPopup(false)">&times;</span>
+      <div style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -0.04em; margin-bottom: 1rem; text-transform: uppercase;">
+        ENCRYPTED<br><span style="color: var(--color-primary);">DISCOUNT</span>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2rem; letter-spacing: 0.02em;">
+        SUBSCRIBE TO THE TRANSMISSION FEED TO RECEIVE A 10% KEY FOR YOUR FIRST ACCESS SECURED DROP.
+      </p>
+      <form onsubmit="event.preventDefault(); closePromoPopup(true); alert('ACCESS CODE SECURED: SENT TO YOUR INBOX.');" style="display: flex; flex-direction: column; gap: 1rem;">
+        <input type="email" placeholder="ENTER E-MAIL ADDR..." required class="search-input-field" style="margin-bottom: 0; text-transform: uppercase;">
+        <button type="submit" class="btn btn-primary">[ ACQUIRE ACCESS CODE ]</button>
+      </form>
+      <div style="margin-top: 1.5rem;">
+        <a href="#" onclick="event.preventDefault(); closePromoPopup(true);" style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-text-muted); text-decoration: underline; letter-spacing: 0.05em;">DO NOT SHOW THIS TRANSMISSION AGAIN</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer Overlay & Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>YOUR BAG</h2>
+      <div class="cart-close" id="cart-close">&times;</div>
+    </div>
+    
+    <!-- Free Shipping Progress Tracker -->
+    <div class="cart-upsell" id="shipping-progress-text">
+      Add items to unlock <strong>FREE WORLDWIDE SHIPPING</strong>
+    </div>
+
+    <!-- Scrollable Items Area -->
+    <div class="cart-items" id="cart-items-container">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span data-translate="subtotal">SUBTOTAL</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center;">Taxes, duties & shipping calculated at checkout.</p>
+      <button class="btn btn-primary btn-full" onclick="alert('PROCEEDING TO CHECKOUT SIMULATION...')" data-translate="checkout">CHECK OUT // CONFIRM ORDER</button>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-modal">
+    <div class="modal-container modal-container-large">
+      <div class="modal-close" id="quickview-close">&times;</div>
+      <div class="modal-body modal-body-content">
+        <!-- Injected by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-overlay" id="sizeguide-modal">
+    <div class="modal-container">
+      <div class="modal-close" id="sizeguide-close">&times;</div>
+      <div class="modal-body">
+        <h2 class="modal-title">SIZE CHART & DETAILS</h2>
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--color-border); font-family: var(--font-display); font-size: 1.1rem;">
+              <th style="padding: 1rem 0.5rem;">SIZE</th>
+              <th style="padding: 1rem 0.5rem;">CHEST (INCHES)</th>
+              <th style="padding: 1rem 0.5rem;">LENGTH (INCHES)</th>
+              <th style="padding: 1rem 0.5rem;">SLEEVE (INCHES)</th>
+            </tr>
+          </thead>
+          <tbody style="font-family: var(--font-mono); font-size: 0.95rem;">
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">S</td>
+              <td style="padding: 1rem 0.5rem;">44</td>
+              <td style="padding: 1rem 0.5rem;">26.5</td>
+              <td style="padding: 1rem 0.5rem;">32.5</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">M</td>
+              <td style="padding: 1rem 0.5rem;">46</td>
+              <td style="padding: 1rem 0.5rem;">27.5</td>
+              <td style="padding: 1rem 0.5rem;">33.5</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">L</td>
+              <td style="padding: 1rem 0.5rem;">48</td>
+              <td style="padding: 1rem 0.5rem;">28.5</td>
+              <td style="padding: 1rem 0.5rem;">34.5</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">XL</td>
+              <td style="padding: 1rem 0.5rem;">50</td>
+              <td style="padding: 1rem 0.5rem;">29.5</td>
+              <td style="padding: 1rem 0.5rem;">35.5</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-muted);">
+          *Measurements refer to the body sizing. Fits oversized/boxy format. If you prefer standard fit, size down one tier.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP PASSWORD COUNTDOWN LOCK OVERLAY -->
+  <div class="vip-lock-dialog-overlay" id="vip-lock-overlay">
+    <div class="vip-lock-container">
+      <h1 style="font-size: 3.5rem; color: var(--color-primary); margin-bottom: 1rem;">[ CLOSED // INCOMING DROP ]</h1>
+      <p style="color: var(--color-text-muted); margin-bottom: 2.5rem; line-height: 1.6; font-size: 1rem; font-family: var(--font-mono);">
+        DECRYPTING SAGE CAPSULE 01... PLEASE INPUT VIP ACCESS KEY PIN MATRIX TO PROCEED.
+      </p>
+
+      <!-- Lock Screen timer -->
+      <div class="countdown-box" style="margin-bottom: 2.5rem; background: #000;">
+        <div class="countdown-item">
+          <span class="countdown-number" style="font-size: 2.2rem; color: var(--color-primary);">03</span>
+          <span class="countdown-label">DAYS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" style="font-size: 2.2rem; color: var(--color-primary);">06</span>
+          <span class="countdown-label">HOURS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" style="font-size: 2.2rem; color: var(--color-primary);">00</span>
+          <span class="countdown-label">MINS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" style="font-size: 2.2rem; color: var(--color-primary);">00</span>
+          <span class="countdown-label">SECS</span>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <form style="display: flex; border: 1px solid var(--color-primary); background-color: #000; padding: 0.4rem; margin-bottom: 2.5rem;" onsubmit="alert('VIP SUBSCRIBER REGISTERED. KEY SEND SUCCESS.'); this.reset(); return false;">
+        <input type="email" placeholder="ENTER EMAIL FOR EARLY VIP KEY" style="flex-grow: 1; padding: 0.85rem 1rem; color: #fff; font-family: var(--font-mono); font-size: 0.85rem;" required>
+        <button type="submit" class="btn btn-primary" style="padding: 0.85rem 1.5rem;">REGISTER</button>
+      </form>
+
+      <!-- VIP Password Entry decryption -->
+      <div style="border-top: 1px solid var(--color-border); padding-top: 2rem;">
+        <form id="vip-lock-form" style="display: flex; gap: 0.5rem; justify-content: center; max-width: 420px; margin: 0 auto;">
+          <input type="password" placeholder="VIP ACCESS DECRYPT CODE" style="border: 1px solid var(--color-border); padding: 0.85rem; background: #000; flex-grow: 1; color: var(--color-primary); font-family: var(--font-mono); font-size: 0.85rem;" required>
+          <button type="submit" class="btn btn-primary" style="padding: 0.85rem 1.5rem;">DECRYPT</button>
+        </form>
+        <p style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); margin-top: 0.75rem;">
+          [ DEMO PIN DECRYPT CODE: <span style="color: var(--color-primary); font-weight:600;">SAGEKEY01</span> ]
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRENDY INTERACTIVE BACKGROUND MUSIC PLAYER -->
+  <div class="cyber-audio-player">
+    <div class="visualizer-bars">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+    
+    <div class="audio-track-info">
+      <span class="audio-track-title">SHIBUYA UNDERGROUND</span>
+      <span class="audio-track-status" id="audio-status">STATUS: MUTED</span>
+    </div>
+    
+    <div class="audio-controls">
+      <i class="fa-solid fa-play audio-btn" id="audio-play-btn"></i>
+    </div>
+  </div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

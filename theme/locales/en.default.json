@@ -1,0 +1,87 @@
+{
+  "cart": {
+    "general": {
+      "title": "YOUR BAG",
+      "subtotal": "SUBTOTAL",
+      "checkout": "CHECK OUT // CONFIRM ORDER",
+      "empty": "YOUR BAG IS EMPTY"
+    }
+  },
+  "general": {
+    "search": {
+      "placeholder": "TYPE SEARCH MATRIX...",
+      "title": "SEARCH DATABASE",
+      "no_results": "NO MATCHES DETECTED IN ARCHIVE"
+    },
+    "pagination": {
+      "previous": "PREV",
+      "next": "NEXT"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "ADD TO BAG // SECURE ITEM",
+      "sold_out": "SOLD OUT",
+      "unavailable": "UNAVAILABLE",
+      "quantity": {
+        "label": "QUANTITY",
+        "increase": "+",
+        "decrease": "-"
+      }
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "MEMBER LOGIN",
+      "email": "E-MAIL ADDRESS",
+      "password": "PASSWORD KEY",
+      "submit": "ACCESS ARCHIVE",
+      "no_account": "JOIN THE ARCHIVE",
+      "forgot_password": "FORGOT KEY?"
+    },
+    "register": {
+      "title": "JOIN THE ARCHIVE",
+      "first_name": "FIRST NAME",
+      "last_name": "LAST NAME",
+      "email": "E-MAIL ADDRESS",
+      "password": "SET ACCESS KEY",
+      "submit": "ENLIST TO ARCHIVE"
+    },
+    "account": {
+      "title": "MY ARCHIVE",
+      "orders": "ORDER HISTORY",
+      "addresses": "SAVED ADDRESSES",
+      "logout": "LOGOUT"
+    },
+    "order": {
+      "title": "ORDER DETAILS",
+      "date": "DATE",
+      "payment_status": "PAYMENT STATUS",
+      "fulfillment_status": "FULFILLMENT STATUS",
+      "total": "TOTAL"
+    },
+    "addresses": {
+      "title": "SAVED ADDRESSES",
+      "add": "ADD ADDRESS",
+      "default": "DEFAULT COORDINATES",
+      "edit": "EDIT",
+      "remove": "REMOVE"
+    },
+    "recover_password": {
+      "title": "RECOVER KEY",
+      "subtext": "ENTER YOUR EMAIL TO RECEIVE A PASSWORD RESET LINK.",
+      "email": "E-MAIL ADDRESS",
+      "submit": "SEND RESET LINK",
+      "success": "CHECK YOUR EMAIL FOR THE RESET KEY."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Gift Card",
+      "subtext": "Your gift card",
+      "initial_value": "Initial value",
+      "current_balance": "Current balance",
+      "add_to_apple_wallet": "Add to Apple Wallet"
+    }
+  }
+}

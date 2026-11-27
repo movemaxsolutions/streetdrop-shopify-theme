@@ -1,0 +1,83 @@
+{% comment %}
+    Renders a product card
+    Accepts:
+    - product: {Object} Product Liquid object
+{% endcomment %}
+
+{%- assign sizes_list = '' -%}
+{%- for option in product.options_with_values -%}
+  {%- if option.name == 'Size' or option.name == 'size' or option.name == 'SIZE' -%}
+    {%- for value in option.values -%}
+      {%- assign sizes_list = sizes_list | append: value | downcase | append: ',' -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="product-card" data-category="{{ product_category }}" data-sizes="{{ sizes_list }}">
+  <div class="product-card-image-wrapper">
+    <span class="product-card-meta">
+      <span class="serial-badge">SD-01-{{ product.id | append: "" | slice: -3, 3 | default: 'PRD' }}</span>
+    </span>
+    
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    
+    <!-- Variant Selector Hover Drawer -->
+    <div class="product-card-overlay">
+      {%- if product.available -%}
+        {%- assign has_sizes = false -%}
+        {%- for option in product.options_with_values -%}
+          {%- if option.name == 'Size' or option.name == 'size' or option.name == 'SIZE' -%}
+            {%- assign has_sizes = true -%}
+            <div class="size-selector-title" data-translate="quick_add">QUICK SIZE ADD</div>
+            <div class="size-selector-options">
+              {%- for value in option.values -%}
+                {%- assign variant_to_add = product.variants.first -%}
+                {%- for variant in product.variants -%}
+                  {%- if variant.title contains value -%}
+                    {%- assign variant_to_add = variant -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <div class="size-option-btn" onclick="addShopifyVariantToCart('{{ variant_to_add.id }}')">{{ value }}</div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+        
+        {%- unless has_sizes -%}
+          <div class="size-selector-title">QUICK ADD</div>
+          <div style="display: flex; gap: 0.5rem; justify-content: center; width: 100%; margin-bottom: 0.8rem;">
+            <button class="btn btn-primary btn-full" onclick="addShopifyVariantToCart('{{ product.variants.first.id }}')">ADD TO BAG</button>
+          </div>
+        {%- endunless -%}
+      {%- else -%}
+        <div class="size-selector-title" style="color: var(--color-text-muted);">NOT AVAILABLE</div>
+      {%- endif -%}
+
+      <div class="quick-action-buttons" style="width: 100%; display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+        <button class="btn btn-primary {% if product.available %}btn-full{% else %}btn-full{% endif %}" onclick="window.location.href='{{ product.url }}'">DETAILS</button>
+        <button class="btn btn-outline" onclick="openShopifyQuickView('{{ product.handle }}')" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px; display: flex; justify-content: center; align-items: center;">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="product-card-footer">
+    <span class="product-vendor">{{ product.vendor | default: 'STREET SYNDICATE' }}</span>
+    <h3 class="product-title-link">
+      <a href="{{ product.url }}">{{ product.title | upcase }}</a>
+    </h3>
+    <div class="product-price-row">
+      {{ product.price | money }}
+      {%- if product.compare_at_price > product.price -%}
+        <span class="compare-price-tag" style="margin-left: 0.5rem; text-decoration: line-through; color: var(--color-text-muted); font-size: 0.85rem;">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+

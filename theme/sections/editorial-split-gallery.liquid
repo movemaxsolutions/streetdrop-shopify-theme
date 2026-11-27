@@ -1,0 +1,155 @@
+<section class="container" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="section-header">
+    <div>
+      {%- if section.settings.badge != blank -%}
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">{{ section.settings.badge | upcase }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+  </div>
+  
+  <div class="editorial-split-gallery">
+    {%- for block in section.blocks -%}
+      <div class="editorial-panel" style="background-image: url('{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1200 }}{% else %}{% if forloop.first %}{{ 'hero.png' | asset_url }}{% else %}{{ 'hero_earthy.png' | asset_url }}{% endif %}{% endif %}');" {{ block.shopify_attributes }}>
+        <div class="editorial-gradient-overlay"></div>
+        <div class="editorial-panel-meta">
+          {%- if block.settings.coords != blank -%}
+            <span class="edit-coord">{{ block.settings.coords }}</span>
+          {%- endif -%}
+          <h3 class="edit-header">{{ block.settings.heading | upcase }}</h3>
+          <p class="edit-text">{{ block.settings.text }}</p>
+          {%- if block.settings.btn_text != blank -%}
+            <a href="{{ block.settings.btn_link | default: '/collections/all' }}" class="btn btn-outline" style="align-self: flex-start; padding: 0.85rem 1.5rem; font-size: 0.75rem;">{{ block.settings.btn_text }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <!-- Fallbacks if no blocks configured -->
+      <div class="editorial-panel" style="background-image: url('{{ 'hero.png' | asset_url }}');">
+        <div class="editorial-gradient-overlay"></div>
+        <div class="editorial-panel-meta">
+          <span class="edit-coord">// SHIBUYA_DISTRICT_35.6580°N</span>
+          <h3 class="edit-header">ARCHITECTURAL SHADOWS</h3>
+          <p class="edit-text">Structured heavyweight layers blending naturally with raw concrete backdrops and neon light matrices. Designed for structural volume.</p>
+          <a href="/collections/all" class="btn btn-outline" style="align-self: flex-start; padding: 0.85rem 1.5rem; font-size: 0.75rem;">INSPECT LOOKBOOK</a>
+        </div>
+      </div>
+      <div class="editorial-panel" style="background-image: url('{{ 'hero_earthy.png' | asset_url }}');">
+        <div class="editorial-gradient-overlay"></div>
+        <div class="editorial-panel-meta">
+          <span class="edit-coord">// HARAJUKU_CORRIDOR_139.7016°E</span>
+          <h3 class="edit-header">OUTLAW CANVAS</h3>
+          <p class="edit-text">Pigment-washed carbon textures designed to weather over time. Engineered cuts for modular mobility in the metropolitan grid.</p>
+          <a href="/collections/all" class="btn btn-outline" style="align-self: flex-start; padding: 0.85rem 1.5rem; font-size: 0.75rem;">VIEW ACTIVE PIECES</a>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Split Gallery",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Text",
+      "default": "METROPOLIS EDITORIAL // S01"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "THE TOKYO GRID LOOKS // 03"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "editorial_panel",
+      "name": "Editorial Panel",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Panel Background Image"
+        },
+        {
+          "type": "text",
+          "id": "coords",
+          "label": "Coordinates / Label",
+          "default": "// SHIBUYA_DISTRICT_35.6580°N"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Panel Heading",
+          "default": "ARCHITECTURAL SHADOWS"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Panel Description",
+          "default": "Structured heavyweight layers blending naturally with raw concrete backdrops and neon light matrices. Designed for structural volume."
+        },
+        {
+          "type": "text",
+          "id": "btn_text",
+          "label": "Button Label",
+          "default": "INSPECT LOOKBOOK"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Split Gallery",
+      "category": "Image",
+      "blocks": [
+        {
+          "type": "editorial_panel",
+          "settings": {
+            "coords": "// SHIBUYA_DISTRICT_35.6580°N",
+            "heading": "ARCHITECTURAL SHADOWS",
+            "text": "Structured heavyweight layers blending naturally with raw concrete backdrops and neon light matrices. Designed for structural volume.",
+            "btn_text": "INSPECT LOOKBOOK"
+          }
+        },
+        {
+          "type": "editorial_panel",
+          "settings": {
+            "coords": "// HARAJUKU_CORRIDOR_139.7016°E",
+            "heading": "OUTLAW CANVAS",
+            "text": "Pigment-washed carbon textures designed to weather over time. Engineered cuts for modular mobility in the metropolitan grid.",
+            "btn_text": "VIEW ACTIVE PIECES"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

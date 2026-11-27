@@ -1,0 +1,80 @@
+<section class="container">
+  <div class="section-header">
+    <div>
+      {%- if section.settings.subheading != blank -%}
+        <span class="badge badge-warning" style="margin-bottom: 0.5rem;">{{ section.settings.subheading | upcase }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+    {%- if section.settings.collection != blank -%}
+      <a href="{{ section.settings.collection.url }}" class="btn btn-outline">VIEW ALL RELEASES</a>
+    {%- endif -%}
+  </div>
+
+  <div class="product-grid" style="grid-template-columns: repeat(4, 1fr);">
+    {%- assign collection = collections[section.settings.collection] -%}
+    {%- for product in collection.products limit: section.settings.limit -%}
+      {%- render 'product-card', product: product -%}
+    {%- else -%}
+      <!-- Default Dummy Cards for Preview -->
+      {%- for i in (1..4) -%}
+        <div class="product-card">
+          <div class="product-card-image">
+            <span class="product-card-badges">
+              <span class="badge badge-danger">DEMO DROP</span>
+            </span>
+            {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+            <div class="product-card-action">
+              <button class="btn btn-primary btn-full" disabled>ADD TO BAG</button>
+            </div>
+          </div>
+          <div class="product-card-info">
+            <span class="product-card-vendor">STREETDROP</span>
+            <h3 class="product-card-title"><a href="#">STREETWEAR PIECE {{ i }}</a></h3>
+            <div class="product-card-price">$120.00</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "FEATURED RELEASES"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading Badge",
+      "default": "BEST SELLERS"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Maximum Products",
+      "min": 4,
+      "max": 16,
+      "step": 4,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

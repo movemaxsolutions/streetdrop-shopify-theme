@@ -1,0 +1,136 @@
+<section class="container" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="section-header">
+    <div>
+      {%- if section.settings.badge != blank -%}
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">{{ section.settings.badge | upcase }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+  </div>
+  
+  <div class="specs-grid">
+    {%- for block in section.blocks -%}
+      <div class="spec-card" {{ block.shopify_attributes }}>
+        <div class="spec-number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+        <h3 class="spec-title">{{ block.settings.title | upcase }}</h3>
+        <p class="spec-text">{{ block.settings.text }}</p>
+      </div>
+    {%- else -%}
+      <!-- Fallbacks if no blocks configured -->
+      <div class="spec-card">
+        <div class="spec-number">01</div>
+        <h3 class="spec-title">HIGH-DENSITY LOOPS</h3>
+        <p class="spec-text">Pre-shrunk 450GSM loopback cotton fleece. Engineered for structural luxury, comfortable weight, and boxy silhouette drape structures.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-number">02</div>
+        <h3 class="spec-title">SULPHUR DYE BLEND</h3>
+        <p class="spec-text">Custom pigment washed wash-process. Creates unique weathered edge highlights, vintage dark-charcoal tones, and soft broken-in aesthetics.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-number">03</div>
+        <h3 class="spec-title">TACTICAL GEAR</h3>
+        <p class="spec-text">Matte black carbon steel buckles, industrial gear webbing, nylon utility bands, and custom metal D-rings for modular attachments.</p>
+      </div>
+      <div class="spec-card">
+        <div class="spec-number">04</div>
+        <h3 class="spec-title">TOKYO GRID BLENDS</h3>
+        <p class="spec-text">Patterns drafted in Shibuya, Tokyo. Manufactured under strict artisanal guidelines in small-batch runs to avoid mass-waste.</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fabric Specs Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Text",
+      "default": "ENGINEERING SPECIFICATIONS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "THE ARCHIVAL CORE SPECS // 02"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec_card",
+      "name": "Specification Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Specification Title",
+          "default": "HIGH-DENSITY LOOPS"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Specification Text",
+          "default": "Pre-shrunk 450GSM loopback cotton fleece. Engineered for structural luxury, comfortable weight, and boxy silhouette drape structures."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fabric Specs Grid",
+      "category": "Information",
+      "blocks": [
+        {
+          "type": "spec_card",
+          "settings": {
+            "title": "HIGH-DENSITY LOOPS",
+            "text": "Pre-shrunk 450GSM loopback cotton fleece. Engineered for structural luxury, comfortable weight, and boxy silhouette drape structures."
+          }
+        },
+        {
+          "type": "spec_card",
+          "settings": {
+            "title": "SULPHUR DYE BLEND",
+            "text": "Custom pigment washed wash-process. Creates unique weathered edge highlights, vintage dark-charcoal tones, and soft broken-in aesthetics."
+          }
+        },
+        {
+          "type": "spec_card",
+          "settings": {
+            "title": "TACTICAL GEAR",
+            "text": "Matte black carbon steel buckles, industrial gear webbing, nylon utility bands, and custom metal D-rings for modular attachments."
+          }
+        },
+        {
+          "type": "spec_card",
+          "settings": {
+            "title": "TOKYO GRID BLENDS",
+            "text": "Patterns drafted in Shibuya, Tokyo. Manufactured under strict artisanal guidelines in small-batch runs to avoid mass-waste."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

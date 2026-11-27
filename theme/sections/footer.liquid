@@ -1,0 +1,144 @@
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <a href="{{ routes.root_url }}" class="logo" style="font-size: 3rem;">
+          {%- if section.settings.logo_text != blank -%}
+            {{ section.settings.logo_text | split: ' ' | first }}<span>{{ section.settings.logo_text | split: ' ' | last }}</span>
+          {%- else -%}
+            STREET<span>SYNDICATE</span>
+          {%- endif -%}
+        </a>
+        <p style="color: var(--color-text-muted); margin-top: 1.5rem; max-width: 380px; font-size: 0.95rem; line-height: 1.6;">
+          {{ section.settings.description | default: 'A premium, high-density editorial theme built for Shopify brands. Structural design layouts, responsive code, and minimalist typography.' }}
+        </p>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link_list' -%}
+          <div>
+            <h4 class="footer-heading">{{ block.settings.title | upcase }}</h4>
+            <ul class="footer-links">
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title | upcase }}</a></li>
+              {%- else -%}
+                <li><a href="/collections/all">ALL RELEASES</a></li>
+                <li><a href="/pages/contact">CONTACT US</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div>
+          <h4 class="footer-heading">ARCHIVES</h4>
+          <ul class="footer-links">
+            <li><a href="/collections/all">ALL RELEASES</a></li>
+            <li><a href="/collections/outerwear">OUTERWEAR</a></li>
+            <li><a href="/collections/tops">TOPS // TEES</a></li>
+            <li><a href="/collections/bottoms">BOTTOMS // CARGO</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">SUPPORT</h4>
+          <ul class="footer-links">
+            <li><a href="/pages/contact">COMMUNICATIONS</a></li>
+            <li><a href="/pages/about">MANIFESTO</a></li>
+            <li><a href="/pages/shipping-info">SHIPPING INFO</a></li>
+            <li><a href="/pages/faq">VIP FAQ BOARD</a></li>
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Enhanced Live status & Settings Metadata Dashboard -->
+    <div class="footer-meta-row">
+      <div class="footer-meta-item">
+        <span class="dot-live"></span>
+        <span>SYSTEM STATUS: SHIBUYA_GATEWAY // ONLINE</span>
+      </div>
+      <div class="footer-meta-item">
+        <span>REGION: WORLDWIDE // CURRENCY: {{ cart.currency.iso_code | default: 'USD' }} ({{ cart.currency.symbol | default: '$' }})</span>
+      </div>
+      <div class="footer-meta-item">
+        <span data-translate="communications">COMMUNICATIONS</span>:
+        <select class="language-select-dropdown" style="margin-left: 0.5rem; border: 1px solid var(--color-border); background: #000; color: #fff; font-family: var(--font-mono); font-size: 0.7rem; padding: 2px 4px; outline: none; cursor: pointer;">
+          <option value="EN">EN (ENGLISH)</option>
+          <option value="FR">FR (FRANÇAIS)</option>
+          <option value="IT">IT (ITALIANO)</option>
+          <option value="DE">DE (DEUTSCH)</option>
+          <option value="ES">ES (ESPAÑOL)</option>
+        </select>
+      </div>
+      <div class="footer-meta-item">
+        <span>LATENCY: 12MS // FPS: 60.00</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'STREET SYNDICATE' }}. ALL RIGHTS RESERVED.</div>
+      <div class="footer-socials">
+        {%- if settings.social_instagram_link != blank -%}
+          <a href="{{ settings.social_instagram_link }}"><i class="fa-brands fa-instagram"></i></a>
+        {%- else -%}
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        {%- endif -%}
+        {%- if settings.social_twitter_link != blank -%}
+          <a href="{{ settings.social_twitter_link }}"><i class="fa-brands fa-twitter"></i></a>
+        {%- else -%}
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        {%- endif -%}
+        {%- if settings.social_tiktok_link != blank -%}
+          <a href="{{ settings.social_tiktok_link }}"><i class="fa-brands fa-tiktok"></i></a>
+        {%- else -%}
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        {%- endif -%}
+        {%- if settings.social_discord_link != blank -%}
+          <a href="{{ settings.social_discord_link }}"><i class="fa-brands fa-discord"></i></a>
+        {%- else -%}
+          <a href="#"><i class="fa-brands fa-discord"></i></a>
+        {%- endif -%}
+        <button class="scroll-apex-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="margin-left: 1.5rem; background: transparent; border: 1px solid var(--color-border); color: var(--color-primary); font-family: var(--font-mono); font-size: 0.75rem; padding: 0.3rem 0.6rem; cursor: pointer; transition: all 0.2s;">[ SCROLL TO APEX ]</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "STREET DROP"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Elite streetwear theme engineered for Shopify. High-performance layouts, seamless drop capabilities, and extreme premium aesthetics."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

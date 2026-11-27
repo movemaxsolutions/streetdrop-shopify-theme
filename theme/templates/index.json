@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Urban Outlaws, Muted Tones.",
+        "subheading": "A collection of high-density canvas textures, soft washed cotton fleece, and natural tones.",
+        "show_timer": true,
+        "btn_text": "EXPLORE RELEASES",
+        "btn_text_2": "THE MANIFESTO"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "THE SEASONAL RELEASES // 01",
+        "subheading": "DROP 01 // SAGE",
+        "limit": 4
+      }
+    },
+    "specs_grid": {
+      "type": "specs-grid",
+      "settings": {}
+    },
+    "editorial_split_gallery": {
+      "type": "editorial-split-gallery",
+      "settings": {}
+    },
+    "statement_banner": {
+      "type": "statement-banner",
+      "settings": {}
+    },
+    "lookbook_hotspots": {
+      "type": "lookbook-hotspots",
+      "settings": {}
+    },
+    "lookbook_carousel": {
+      "type": "lookbook-carousel",
+      "settings": {}
+    },
+    "before_after_slider": {
+      "type": "before-after-slider",
+      "settings": {}
+    },
+    "gear_matrix": {
+      "type": "gear-matrix",
+      "settings": {}
+    },
+    "decryptor_board": {
+      "type": "decryptor-board",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "badge": "VIP DROPS",
+        "title": "The Private Drops",
+        "text": "Subscribe to receive SMS notifications when our seasonal runs drop. Members get private access pins 1 hour before the public release.",
+        "btn_text": "JOIN VIP ARCHIVE"
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "featured_collection",
+    "specs_grid",
+    "editorial_split_gallery",
+    "statement_banner",
+    "lookbook_hotspots",
+    "lookbook_carousel",
+    "before_after_slider",
+    "gear_matrix",
+    "decryptor_board",
+    "newsletter"
+  ]
+}

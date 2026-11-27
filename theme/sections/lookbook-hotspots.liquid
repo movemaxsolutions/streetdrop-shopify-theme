@@ -1,0 +1,205 @@
+<section class="container lookbook-editorial-grid" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="lookbook-left-content">
+    {%- if section.settings.badge != blank -%}
+      <span class="badge badge-danger" style="margin-bottom: 1rem; background-color: var(--color-primary); color: #000; display: inline-block; padding: 0.2rem 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;">{{ section.settings.badge | upcase }}</span>
+    {%- endif -%}
+    <h3>{{ section.settings.title }}</h3>
+    <p>{{ section.settings.text }}</p>
+    {%- if section.settings.btn_text != blank -%}
+      <a href="{{ section.settings.btn_link | default: '/collections/all' }}" class="btn btn-outline">{{ section.settings.btn_text | upcase }}</a>
+    {%- endif -%}
+  </div>
+
+  <!-- Model image with hotspots -->
+  <div class="lookbook-interactive-wrapper">
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 1000 }}" alt="{{ section.settings.title | escape }}">
+    {%- else -%}
+      <img src="{{ 'lookbook1_earthy.png' | asset_url }}" alt="Editorial model posing">
+    {%- endif -%}
+    
+    {%- for block in section.blocks -%}
+      {%- assign hotspot_product = all_products[block.settings.product] -%}
+      {%- assign target_id = 'hotspot-popover-' | append: block.id -%}
+      
+      <!-- Hotspot Button -->
+      <div class="lookbook-hotspot" style="top: {{ block.settings.top_pos }}%; left: {{ block.settings.left_pos }}%;" data-target="{{ target_id }}" {{ block.shopify_attributes }}></div>
+      
+      <!-- Hotspot Popover -->
+      <div class="hotspot-popover" id="{{ target_id }}" style="top: {{ block.settings.top_pos }}%; left: {{ block.settings.left_pos }}%;">
+        <div class="popover-title">
+          {%- if hotspot_product != blank -%}
+            {{ hotspot_product.title | upcase }}
+          {%- else -%}
+            {{ block.settings.fallback_title | upcase }}
+          {%- endif -%}
+        </div>
+        <div class="popover-price">
+          {%- if hotspot_product != blank -%}
+            {{ hotspot_product.price | money }}
+          {%- else -%}
+            {{ block.settings.fallback_price }}
+          {%- endif -%}
+        </div>
+        <button class="btn btn-primary btn-full" 
+                {% if hotspot_product != blank %}
+                  onclick="addShopifyVariantToCart('{{ hotspot_product.variants.first.id }}')"
+                {% else %}
+                  onclick="alert('Demo product added!')"
+                {% endif %} 
+                style="padding: 0.5rem 1rem; font-size: 0.75rem;">
+          QUICK ADD TO BAG
+        </button>
+      </div>
+    {%- else -%}
+      <!-- Demo Hotspot 1 -->
+      <div class="lookbook-hotspot" style="top: 35%; left: 50%;" data-target="hotspot-hoodie-card"></div>
+      <div class="hotspot-popover" id="hotspot-hoodie-card" style="top: 35%; left: 50%;">
+        <div class="popover-title">CYBER HEAVYWEIGHT HOODIE</div>
+        <div class="popover-price">$120.00</div>
+        <button class="btn btn-primary btn-full" onclick="addShopifyVariantToCart('1')" style="padding: 0.5rem 1rem; font-size: 0.75rem;">QUICK ADD TO BAG</button>
+      </div>
+
+      <!-- Demo Hotspot 2 -->
+      <div class="lookbook-hotspot" style="top: 75%; left: 45%;" data-target="hotspot-cargo-card"></div>
+      <div class="hotspot-popover" id="hotspot-cargo-card" style="top: 75%; left: 45%;">
+        <div class="popover-title">TACTICAL UTILITY PANTS</div>
+        <div class="popover-price">$140.00</div>
+        <button class="btn btn-primary btn-full" onclick="addShopifyVariantToCart('3')" style="padding: 0.5rem 1rem; font-size: 0.75rem;">QUICK ADD TO BAG</button>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook Hotspots",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Label",
+      "default": "CLOTHING SPECIFICATIONS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Structural Layers."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Description Text",
+      "default": "Click on the interactive hotspots on the model lookbook layout to inspect the exact streetwear layers and materials worn. Designed with structural silhouettes, customized dye blends, and premium hardware detailing."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Label",
+      "default": "SHOP THE RELEASES"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Model Lookbook Image"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product Hotspot",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product to Feature"
+        },
+        {
+          "type": "range",
+          "id": "top_pos",
+          "label": "Vertical Position (Top %)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "left_pos",
+          "label": "Horizontal Position (Left %)",
+          "min": 5,
+          "max": 95,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "header",
+          "content": "Demo Fallbacks"
+        },
+        {
+          "type": "text",
+          "id": "fallback_title",
+          "label": "Demo Title",
+          "default": "CYBER HOODIE"
+        },
+        {
+          "type": "text",
+          "id": "fallback_price",
+          "label": "Demo Price",
+          "default": "$120.00"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Hotspots",
+      "category": "Interactive",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": {
+            "top_pos": 35,
+            "left_pos": 50,
+            "fallback_title": "CYBER HEAVYWEIGHT HOODIE",
+            "fallback_price": "$120.00"
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "top_pos": 75,
+            "left_pos": 45,
+            "fallback_title": "TACTICAL UTILITY PANTS",
+            "fallback_price": "$140.00"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

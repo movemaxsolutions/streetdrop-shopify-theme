@@ -1,0 +1,178 @@
+<header>
+  <div class="container header-inner">
+    <a href="{{ routes.root_url }}" class="logo">
+      {%- if section.settings.logo_text != blank -%}
+        {{ section.settings.logo_text | split: ' ' | first }}<span>{{ section.settings.logo_text | split: ' ' | last }}</span>
+      {%- else -%}
+        STREET<span>SYNDICATE</span>
+      {%- endif -%}
+    </a>
+    
+    <nav>
+      <ul class="nav-links">
+        {%- for link in section.settings.menu.links -%}
+          {%- if link.title == 'SHOP ALL' or link.title == 'Shop All' or link.title == 'shop all' -%}
+            <li class="mega-menu-trigger">
+              <a href="{{ link.url }}" {% if link.active %}class="active"{% endif %}><span data-translate="shop_all">{{ link.title | upcase }}</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 3px;"></i></a>
+              <div class="mega-menu">
+                <div>
+                  <div class="mega-menu-col-title" data-translate="shop_all">SHOP ALL</div>
+                  <ul class="mega-menu-links">
+                    <li><a href="/collections/all">ALL RELEASES</a></li>
+                    <li><a href="/collections/outerwear">OUTERWEAR // JACKETS</a></li>
+                    <li><a href="/collections/tops">TOPS // HOODIES &amp; TEES</a></li>
+                    <li><a href="/collections/bottoms">BOTTOMS // CARGO PANTS</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="mega-menu-col-title">INFORMATION</div>
+                  <ul class="mega-menu-links">
+                    <li><a href="/pages/about" data-translate="manifesto">MANIFESTO</a></li>
+                    <li><a href="/blogs/news">BLOG ARCHIVES</a></li>
+                    <li><a href="/pages/faq">FAQ BOARD</a></li>
+                    <li><a href="/pages/contact" data-translate="communications">COMMUNICATIONS</a></li>
+                  </ul>
+                </div>
+                <div class="mega-menu-promo">
+                  <div>
+                    <div class="edit-coord" style="margin-bottom: 0.5rem;">[ LIVE DROP ]</div>
+                    <h4 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem;">CYBER CAPSULE 01</h4>
+                    <p style="font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.4; font-family: var(--font-body);">Secure high-density canvas textures and soft washed cotton fleece before locking.</p>
+                  </div>
+                  <a href="/collections/all" class="btn btn-primary btn-full" style="font-size: 0.75rem; padding: 0.6rem 0; margin-top: 1rem;" data-translate="explore">EXPLORE RELEASES</a>
+                </div>
+              </div>
+            </li>
+          {%- else -%}
+            <li>
+              <a href="{{ link.url }}" {% if link.active %}class="active"{% endif %} {% if link.title == 'HOME' or link.title == 'Home' %}data-translate="home"{% elsif link.title == 'MANIFESTO' or link.title == 'Manifesto' or link.title == 'OUR STORY' or link.title == 'Our Story' %}data-translate="manifesto"{% elsif link.title == 'GET IN TOUCH' or link.title == 'Get in Touch' or link.title == 'COMMUNICATIONS' or link.title == 'Communications' %}data-translate="communications"{% endif %}>
+                {{ link.title | upcase }}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- else -%}
+          <li><a href="/" class="active" data-translate="home">HOME</a></li>
+          <li class="mega-menu-trigger">
+            <a href="/collections/all"><span data-translate="shop_all">SHOP ALL</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 3px;"></i></a>
+            <div class="mega-menu">
+              <div>
+                <div class="mega-menu-col-title" data-translate="shop_all">SHOP ALL</div>
+                <ul class="mega-menu-links">
+                  <li><a href="/collections/all">ALL RELEASES</a></li>
+                  <li><a href="/collections/outerwear">OUTERWEAR // JACKETS</a></li>
+                  <li><a href="/collections/tops">TOPS // HOODIES &amp; TEES</a></li>
+                  <li><a href="/collections/bottoms">BOTTOMS // CARGO PANTS</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="mega-menu-col-title">INFORMATION</div>
+                <ul class="mega-menu-links">
+                  <li><a href="/pages/about" data-translate="manifesto">MANIFESTO</a></li>
+                  <li><a href="/blogs/news">BLOG ARCHIVES</a></li>
+                  <li><a href="/pages/faq">FAQ BOARD</a></li>
+                  <li><a href="/pages/contact" data-translate="communications">COMMUNICATIONS</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu-promo">
+                <div>
+                  <div class="edit-coord" style="margin-bottom: 0.5rem;">[ LIVE DROP ]</div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem;">CYBER CAPSULE 01</h4>
+                  <p style="font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.4; font-family: var(--font-body);">Secure high-density canvas textures and soft washed cotton fleece before locking.</p>
+                </div>
+                <a href="/collections/all" class="btn btn-primary btn-full" style="font-size: 0.75rem; padding: 0.6rem 0; margin-top: 1rem;" data-translate="explore">EXPLORE RELEASES</a>
+              </div>
+            </div>
+          </li>
+          <li><a href="/collections/all" data-translate="hot_drop">HOT DROP</a></li>
+          <li><a href="/pages/about" data-translate="manifesto">MANIFESTO</a></li>
+          <li><a href="/pages/contact" data-translate="communications">COMMUNICATIONS</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-icon-btn" id="search-toggle-btn" style="margin-right: 1.5rem; background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <!-- Account icon -->
+      {%- if customer -%}
+        <a href="{{ routes.account_url }}" class="header-account-icon" style="margin-right: 1.5rem;" title="My Archive">
+          <i class="fa-solid fa-user"></i>
+        </a>
+      {%- else -%}
+        <a href="{{ routes.account_login_url }}" class="header-account-icon" style="margin-right: 1.5rem;" title="Sign In">
+          <i class="fa-regular fa-user"></i>
+        </a>
+      {%- endif -%}
+
+      <div class="header-icon" id="cart-icon">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge-count" style="display: none;">0</span>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Open navigation" onclick="toggleMobileNav()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Overlay -->
+<div class="mobile-nav-overlay" id="mobile-nav">
+  <button onclick="toggleMobileNav()" style="position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: var(--color-primary); font-size: 1.5rem; cursor: pointer;">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <ul class="mobile-nav-links">
+    <li><a href="/" onclick="toggleMobileNav()" data-translate="home">HOME</a></li>
+    <li><a href="/collections/all" onclick="toggleMobileNav()" data-translate="shop_all">SHOP ALL</a></li>
+    <li><a href="/collections/all" onclick="toggleMobileNav()" data-translate="hot_drop">HOT DROP</a></li>
+    <li><a href="/pages/about" onclick="toggleMobileNav()" data-translate="manifesto">MANIFESTO</a></li>
+    <li><a href="/pages/faq" onclick="toggleMobileNav()">FAQ BOARD</a></li>
+    <li><a href="/pages/contact" onclick="toggleMobileNav()" data-translate="communications">COMMUNICATIONS</a></li>
+    {%- if customer -%}
+      <li><a href="{{ routes.account_url }}" onclick="toggleMobileNav()">MY ARCHIVE</a></li>
+    {%- else -%}
+      <li><a href="{{ routes.account_login_url }}" onclick="toggleMobileNav()">SIGN IN</a></li>
+    {%- endif -%}
+  </ul>
+  <div style="margin-top: 2rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-text-muted); letter-spacing: 0.15em; text-align: center;">
+    STREET<span style="color: var(--color-primary);">SYNDICATE</span> // SYS_PORTAL v1.1
+  </div>
+</div>
+
+<script>
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    const btn = document.getElementById('hamburger-btn');
+    if (nav && btn) {
+      nav.classList.toggle('active');
+      btn.classList.toggle('open');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "STREET SYNDICATE",
+      "info": "Divide by a space to color the second word in neon (e.g. STREET SYNDICATE)"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

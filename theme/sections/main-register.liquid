@@ -1,0 +1,115 @@
+<main class="container" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 4rem 2rem; margin-top: 3rem; margin-bottom: 6rem;">
+
+  <div style="width: 100%; max-width: 540px;">
+
+    <!-- Badge -->
+    <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-primary); letter-spacing: 0.2em; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+      <span style="width: 6px; height: 6px; background: var(--color-primary); border-radius: 50%; animation: pulse 1.2s infinite; box-shadow: 0 0 8px var(--color-primary); display: inline-block;"></span>
+      [ ARCHIVE PORTAL // NEW RECRUIT ENLISTMENT ]
+    </div>
+
+    <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 0.85; color: #fff; margin-bottom: 2.5rem; letter-spacing: -0.05em;">
+      JOIN THE<br><span style="color: var(--color-primary);">ARCHIVE</span>
+    </h1>
+
+    <!-- Perks row -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2rem;">
+      <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 0.85rem; text-align: center;">
+        <i class="fa-solid fa-bolt" style="color: var(--color-primary); font-size: 1rem; margin-bottom: 0.4rem; display: block;"></i>
+        <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.4;">EARLY DROP ACCESS</div>
+      </div>
+      <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 0.85rem; text-align: center;">
+        <i class="fa-solid fa-tags" style="color: var(--color-primary); font-size: 1rem; margin-bottom: 0.4rem; display: block;"></i>
+        <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.4;">EXCLUSIVE OFFERS</div>
+      </div>
+      <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 0.85rem; text-align: center;">
+        <i class="fa-solid fa-box-archive" style="color: var(--color-primary); font-size: 1rem; margin-bottom: 0.4rem; display: block;"></i>
+        <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.4;">ORDER TRACKING</div>
+      </div>
+    </div>
+
+    <!-- Register Form -->
+    <div style="border: 1px solid var(--color-border); background: var(--color-surface); padding: 2.5rem; position: relative; margin-bottom: 2rem;">
+      <div style="position: absolute; top: -9px; left: 20px; background: var(--color-surface); padding: 0 8px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.1em;">[ NEW RECRUIT REGISTRATION ]</div>
+
+      {%- form 'create_customer', id: 'customer-register-form' -%}
+        {{ form.errors | default_errors }}
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">FIRST NAME</label>
+            <input type="text" name="customer[first_name]" autocorrect="off" autocapitalize="words" id="register-first" placeholder="FIRST..." required
+              style="width: 100%; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text); font-family: var(--font-mono); font-size: 0.82rem; padding: 0.85rem 1rem; text-transform: uppercase; letter-spacing: 0.05em; outline: none; transition: border-color 0.2s;"
+              onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+          </div>
+          <div>
+            <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">LAST NAME</label>
+            <input type="text" name="customer[last_name]" autocorrect="off" autocapitalize="words" id="register-last" placeholder="LAST..." required
+              style="width: 100%; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text); font-family: var(--font-mono); font-size: 0.82rem; padding: 0.85rem 1rem; text-transform: uppercase; letter-spacing: 0.05em; outline: none; transition: border-color 0.2s;"
+              onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">E-MAIL ADDRESS</label>
+          <input type="email" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" id="register-email" placeholder="ENTER EMAIL IDENTIFIER..." required
+            style="width: 100%; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text); font-family: var(--font-mono); font-size: 0.82rem; padding: 0.85rem 1rem; text-transform: uppercase; letter-spacing: 0.05em; outline: none; transition: border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.5rem;">SET ACCESS KEY (PASSWORD)</label>
+          <div style="position: relative;">
+            <input type="password" name="customer[password]" autocomplete="new-password" id="register-password" placeholder="MIN 5 CHARACTERS..." required
+              style="width: 100%; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text); font-family: var(--font-mono); font-size: 0.82rem; padding: 0.85rem 3rem 0.85rem 1rem; text-transform: uppercase; letter-spacing: 0.05em; outline: none; transition: border-color 0.2s;"
+              onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+            <button type="button" onclick="toggleRegisterPassword()" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--color-text-muted); cursor: pointer; font-size: 0.9rem;" id="register-pw-toggle">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Marketing consent -->
+        <label style="display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 2rem; cursor: pointer;">
+          <input type="checkbox" name="customer[marketing_opt_in]" id="marketing-optin" style="margin-top: 2px; accent-color: var(--color-primary); width: 14px; height: 14px; flex-shrink: 0;">
+          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-text-muted); letter-spacing: 0.05em; line-height: 1.6; text-transform: uppercase;">
+            SUBSCRIBE TO RECEIVE EARLY DROP NOTIFICATIONS, EXCLUSIVE DISCOUNT CODES, AND NEW ARCHIVE TRANSMISSIONS VIA EMAIL.
+          </span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full" style="font-size: 0.82rem;">
+          <i class="fa-solid fa-user-plus" style="margin-right: 0.5rem;"></i>
+          [ ENLIST TO ARCHIVE ]
+        </button>
+      {%- endform -%}
+    </div>
+
+    <!-- Already have account -->
+    <div style="text-align: center;">
+      <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); letter-spacing: 0.05em;">ALREADY IN THE ARCHIVE? </span>
+      <a href="{{ routes.account_login_url }}" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); letter-spacing: 0.05em; text-transform: uppercase; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.7" onmouseout="this.style.opacity=1">SIGN IN</a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  function toggleRegisterPassword() {
+    const pw = document.getElementById('register-password');
+    const icon = document.querySelector('#register-pw-toggle i');
+    if (pw.type === 'password') {
+      pw.type = 'text';
+      icon.className = 'fa-solid fa-eye-slash';
+    } else {
+      pw.type = 'password';
+      icon.className = 'fa-solid fa-eye';
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Register",
+  "settings": []
+}
+{% endschema %}

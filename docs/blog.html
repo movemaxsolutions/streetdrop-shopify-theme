@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOG ARCHIVES // STREET SYNDICATE</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Custom follow cursor nodes -->
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-ring"></div>
+  <div id="cursor-coord">X: 0 | Y: 0</div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="marquee-content">
+      <span>VIP MEMBERS CHECKOUT KEY SENT VIA SMS</span>
+      <span>•</span>
+      <span>FREE WORLDWIDE SHIPPING OVER $150</span>
+      <span>•</span>
+      <span>LIMITED EDITION PIECES // CYBER COLLECTION 01</span>
+      <span>•</span>
+      <span>NO RESTOCKS ON SOLD OUT ITEMS</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        STREET<span>SYNDICATE</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-translate="home">HOME</a></li>
+          <li class="mega-menu-trigger">
+            <a href="collection.html"><span data-translate="shop_all">SHOP ALL</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 3px;"></i></a>
+            <div class="mega-menu">
+              <div>
+                <div class="mega-menu-col-title" data-translate="shop_all">SHOP ALL</div>
+                <ul class="mega-menu-links">
+                  <li><a href="collection.html">ALL RELEASES</a></li>
+                  <li><a href="collection.html">OUTERWEAR // JACKETS</a></li>
+                  <li><a href="collection.html">TOPS // HOODIES & TEES</a></li>
+                  <li><a href="collection.html">BOTTOMS // CARGO PANTS</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="mega-menu-col-title">INFORMATION</div>
+                <ul class="mega-menu-links">
+                  <li><a href="about.html" data-translate="manifesto">MANIFESTO</a></li>
+                  <li><a href="blog.html" class="active">BLOG ARCHIVES</a></li>
+                  <li><a href="faq.html">FAQ BOARD</a></li>
+                  <li><a href="contact.html" data-translate="communications">COMMUNICATIONS</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu-promo">
+                <div>
+                  <div class="edit-coord" style="margin-bottom: 0.5rem;">[ LIVE DROP ]</div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem;">CYBER CAPSULE 01</h4>
+                  <p style="font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.4; font-family: var(--font-body);">Secure high-density canvas textures and soft washed cotton fleece before locking.</p>
+                </div>
+                <a href="product.html?id=1" class="btn btn-primary btn-full" style="font-size: 0.75rem; padding: 0.6rem 0; margin-top: 1rem;" data-translate="explore">EXPLORE RELEASES</a>
+              </div>
+            </div>
+          </li>
+          <li><a href="product.html?id=1" data-translate="hot_drop">HOT DROP</a></li>
+          <li><a href="about.html" data-translate="manifesto">MANIFESTO</a></li>
+          <li><a href="contact.html" data-translate="communications">COMMUNICATIONS</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-icon-btn" id="search-toggle-btn" style="margin-right: 1.5rem;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div class="header-icon" id="cart-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge-count" style="display: none;">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Predictive Search Panel -->
+  <div id="predictive-search" class="predictive-search-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <span class="edit-coord">[ SECURE ARCHIVE DATABASE ]</span>
+      <button id="search-close-btn" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <input type="text" id="predictive-search-input" class="search-input-field" data-translate="search_placeholder" placeholder="TYPE SEARCH MATRIX...">
+    <div id="search-results-list" class="predictive-results"></div>
+  </div>
+
+  <!-- Blog Page Content -->
+  <main class="container" style="margin-bottom: 8rem;">
+    <!-- Breadcrumbs navigation -->
+    <nav class="breadcrumbs-nav" style="margin-bottom: 0;">
+      <a href="index.html" data-translate="home">HOME</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span>BLOG ARCHIVES</span>
+    </nav>
+
+    <div class="page-header" style="text-align: center; margin-top: 2rem; margin-bottom: 3.5rem;">
+      <span class="badge badge-danger" style="margin-bottom: 1rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">TRANSMISSION ARCHIVE</span>
+      <h1 class="page-title" style="font-size: 3.8rem; color: var(--color-primary); margin-bottom: 1rem;">BLOG ARCHIVES</h1>
+      <p style="color: var(--color-text-muted);">Decoupled thoughts, structural designs, and fabric manipulation manifestos from Shibuya grid networks.</p>
+    </div>
+
+    <!-- Blog Posts Grid -->
+    <div class="blog-posts-grid">
+      <!-- Post 1 -->
+      <article class="blog-post-card">
+        <div class="blog-post-img-wrapper">
+          <img src="assets/hero.png" alt="Tokyo Brutalism Architecture Silhouette">
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-date">[ TRANSMISSION // 2026-06-15 ]</div>
+          <h3 class="blog-post-title">Tokyo Brutalism: Architectural Influences on Silhouette Design</h3>
+          <p class="blog-post-excerpt">
+            An in-depth inquiry into how concrete curves, neon scaffolding grids, and structural brutalist grids in metropolitan Tokyo direct our oversized boxy garment patterns.
+          </p>
+          <a href="#" onclick="event.preventDefault(); alert('TRANSMISSION ARCHIVE DETECTED // MEMBERS PASSWORD DECRYPT REQUIRED FOR FULL READ');" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="blog-post-card">
+        <div class="blog-post-img-wrapper">
+          <img src="assets/lookbook.png" alt="Heavy Cotton Wash process textures">
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-date">[ TRANSMISSION // 2026-06-10 ]</div>
+          <h3 class="blog-post-title">Behind the Wash: Crafting 450GSM Organic Cotton Fleece</h3>
+          <p class="blog-post-excerpt">
+            Tracing our sulphur-pigment wash cycle from the organic cotton mills in Okayama. How we manipulate edge highlighting and soft broken-in textures.
+          </p>
+          <a href="#" onclick="event.preventDefault(); alert('TRANSMISSION ARCHIVE DETECTED // MEMBERS PASSWORD DECRYPT REQUIRED FOR FULL READ');" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="blog-post-card">
+        <div class="blog-post-img-wrapper">
+          <img src="assets/cyber_hero.png" alt="Techwear futuristic neon fashion design">
+        </div>
+        <div class="blog-post-body">
+          <div class="blog-post-date">[ TRANSMISSION // 2026-06-05 ]</div>
+          <h3 class="blog-post-title">The Future of Hype: Techwear and Decentralized Releases</h3>
+          <p class="blog-post-excerpt">
+            A speculation on how small-run digital access coordinates, localized audio drops, and cryptography pins will reshape release drops and street style.
+          </p>
+          <a href="#" onclick="event.preventDefault(); alert('TRANSMISSION ARCHIVE DETECTED // MEMBERS PASSWORD DECRYPT REQUIRED FOR FULL READ');" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <a href="index.html" class="logo" style="font-size: 3rem;">STREET<span>SYNDICATE</span></a>
+          <p style="color: var(--color-text-muted); margin-top: 1.5rem; max-width: 380px; font-size: 0.95rem; line-height: 1.6;">
+            A premium, high-density editorial theme built for Shopify brands. Structural design layouts, responsive code, and minimalist typography.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">ARCHIVES</h4>
+          <ul class="footer-links">
+            <li><a href="collection.html">ALL RELEASES</a></li>
+            <li><a href="collection.html">OUTERWEAR</a></li>
+            <li><a href="collection.html">TOPS // TEES</a></li>
+            <li><a href="collection.html">BOTTOMS // CARGO</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">SUPPORT</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">COMMUNICATIONS</a></li>
+            <li><a href="about.html">MANIFESTO</a></li>
+            <li><a href="#">SHIPPING INFO</a></li>
+            <li><a href="faq.html">VIP FAQ BOARD</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Enhanced Live status & Settings Metadata Dashboard -->
+      <div class="footer-meta-row">
+        <div class="footer-meta-item">
+          <span class="dot-live"></span>
+          <span>SYSTEM STATUS: SHIBUYA_GATEWAY // ONLINE</span>
+        </div>
+        <div class="footer-meta-item">
+          <span>REGION: WORLDWIDE // CURRENCY: USD ($)</span>
+        </div>
+        <div class="footer-meta-item">
+          <span data-translate="communications">COMMUNICATIONS</span>:
+          <select class="language-select-dropdown" style="margin-left: 0.5rem; border: 1px solid var(--color-border); background: #000; color: #fff; font-family: var(--font-mono); font-size: 0.7rem;">
+            <option value="EN">EN (ENGLISH)</option>
+            <option value="FR">FR (FRANÇAIS)</option>
+            <option value="IT">IT (ITALIANO)</option>
+            <option value="DE">DE (DEUTSCH)</option>
+            <option value="ES">ES (ESPAÑOL)</option>
+          </select>
+        </div>
+        <div class="footer-meta-item">
+          <span>LATENCY: 12MS // FPS: 60.00</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 STREET SYNDICATE THEME. ALL RIGHTS RESERVED.</div>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-discord"></i></a>
+          <button class="scroll-apex-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">[ SCROLL TO APEX ]</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay & Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>YOUR BAG</h2>
+      <div class="cart-close" id="cart-close">&times;</div>
+    </div>
+    
+    <div class="cart-upsell" id="shipping-progress-text">
+      Add items to unlock <strong>FREE WORLDWIDE SHIPPING</strong>
+    </div>
+
+    <div class="cart-items" id="cart-items-container"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span data-translate="subtotal">SUBTOTAL</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center;">Taxes, duties & shipping calculated at checkout.</p>
+      <button class="btn btn-primary btn-full" onclick="alert('PROCEEDING TO CHECKOUT SIMULATION...')" data-translate="checkout">CHECK OUT // CONFIRM ORDER</button>
+    </div>
+  </div>
+
+  <!-- TRENDY INTERACTIVE BACKGROUND MUSIC PLAYER -->
+  <div class="cyber-audio-player">
+    <div class="visualizer-bars">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+    
+    <div class="audio-track-info">
+      <span class="audio-track-title">SHIBUYA UNDERGROUND</span>
+      <span class="audio-track-status" id="audio-status">STATUS: MUTED</span>
+    </div>
+    
+    <div class="audio-controls">
+      <i class="fa-solid fa-play audio-btn" id="audio-play-btn"></i>
+    </div>
+  </div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

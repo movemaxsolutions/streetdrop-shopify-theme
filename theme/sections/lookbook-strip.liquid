@@ -1,0 +1,88 @@
+<section class="container lookbook-container">
+  <h2 class="section-title" style="margin-bottom: 2rem;">{{ section.settings.title }}</h2>
+  <div class="lookbook-strip">
+    {%- for block in section.blocks -%}
+      <div class="lookbook-item" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.label | escape }}">
+        {%- else -%}
+          {%- assign mod_index = forloop.index | modulo: 3 -%}
+          {%- if mod_index == 1 -%}
+            <img src="{{ 'lookbook.png' | asset_url }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+          {%- elsif mod_index == 2 -%}
+            <img src="{{ 'lookbook1_earthy.png' | asset_url }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'lookbook2_earthy.png' | asset_url }}" alt="{{ block.settings.label | escape }}" loading="lazy">
+          {%- endif -%}
+        {%- endif -%}
+        <div class="lookbook-overlay">
+          <div class="lookbook-tag">{{ block.settings.label | upcase }}</div>
+        </div>
+      </div>
+    {%- else -%}
+      <!-- Default Preview items if none added yet -->
+      <div class="lookbook-item">
+        <img src="{{ 'lookbook.png' | asset_url }}" alt="Look 01" loading="lazy">
+        <div class="lookbook-overlay">
+          <div class="lookbook-tag">LOOK 01 // TOKYO CONCEPT</div>
+        </div>
+      </div>
+      <div class="lookbook-item">
+        <img src="{{ 'lookbook1_earthy.png' | asset_url }}" alt="Look 02" loading="lazy">
+        <div class="lookbook-overlay">
+          <div class="lookbook-tag">LOOK 02 // EARTHY COORD</div>
+        </div>
+      </div>
+      <div class="lookbook-item">
+        <img src="{{ 'lookbook2_earthy.png' | asset_url }}" alt="Look 03" loading="lazy">
+        <div class="lookbook-overlay">
+          <div class="lookbook-tag">LOOK 03 // SILHOUETTE DECK</div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook Strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "LOOKBOOK 01 // TOKYO NOIR"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Lookbook Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Overlay Label",
+          "default": "LOOK 01 // OVERSIZED FIT"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Strip",
+      "category": "Image",
+      "blocks": [
+        { "type": "look" },
+        { "type": "look" },
+        { "type": "look" }
+      ]
+    }
+  ]
+}
+{% endschema %}

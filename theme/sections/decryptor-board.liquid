@@ -1,0 +1,96 @@
+<section class="container" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="decryptor-layout" id="interactive-decryptor-box" data-passcode="{{ section.settings.passcode | default: 'SAGEKEY01' }}">
+    <!-- Console display screen -->
+    <div class="decryptor-screen-side">
+      <div class="decryptor-screen-inner">
+        <div class="screen-glitch-text" id="decryptor-status-screen">
+          {{ section.settings.initial_screen_text | newline_to_br | default: '[ALERT: CLASSIFIED ARCHIVES DETECTED]<br>STATUS: SYSTEM LOCKED // DATA ENCRYPTED<br>INPUT VIP ACCESS CODE PIN MATRIX TO REVEAL CLASSIFIED DROP ARCHIVE...' }}
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-text-muted); margin-top: 2rem;">
+          [ DEMO PIN DECRYPT CODE: <span style="color: var(--color-primary); font-weight:600;">{{ section.settings.passcode | default: 'SAGEKEY01' }}</span> ]
+        </p>
+      </div>
+    </div>
+
+    <!-- Keypad interface -->
+    <div class="decryptor-keypad-side" id="decryptor-keypad-container">
+      <div class="keypad-grid">
+        <div class="keypad-btn" onclick="pressKeypad('S')">S</div>
+        <div class="keypad-btn" onclick="pressKeypad('A')">A</div>
+        <div class="keypad-btn" onclick="pressKeypad('G')">G</div>
+        <div class="keypad-btn" onclick="pressKeypad('E')">E</div>
+        <div class="keypad-btn" onclick="pressKeypad('K')">K</div>
+        <div class="keypad-btn" onclick="pressKeypad('Y')">Y</div>
+        <div class="keypad-btn" onclick="pressKeypad('0')">0</div>
+        <div class="keypad-btn" onclick="pressKeypad('1')">1</div>
+        <div class="keypad-btn span-all-clear" onclick="pressKeypad('CLR')">CLR</div>
+        <div class="keypad-btn span-all-enter" onclick="pressKeypad('EXEC')">EXECUTE DECRYPT</div>
+      </div>
+    </div>
+
+    <!-- Secret Archive Product -->
+    {%- assign secret_prod = all_products[section.settings.secret_product] -%}
+    <div class="decryptor-secret-side" id="decryptor-secret-product" style="display: none;" {% if secret_prod != blank %}data-variant-id="{{ secret_prod.variants.first.id }}"{% endif %}>
+      <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-accent); color: #000; font-family: var(--font-mono); font-size: 0.65rem; padding: 0.2rem 0.5rem; display: inline-block;">CLASSIFIED DROP REVEALED</span>
+      <h3 style="font-size: 2.2rem; color: #fff; line-height: 1.1; margin-bottom: 0.5rem; font-family: var(--font-display); font-weight: 800;">
+        {% if secret_prod != blank %}[ {{ secret_prod.title | upcase }} ]{% else %}[ SECRET TACTICAL SLING ]{% endif %}
+      </h3>
+      <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.5rem; line-height: 1.5;">
+        {% if secret_prod != blank %}{{ secret_prod.description | strip_html | truncate: 180 }}{% else %}Artisanal heavyweight ripstop nylon reconstruction bag. Custom coordinates print design, dual lock-down tech buckles. Unlocked for VIP members only.{% endif %}
+      </p>
+      <div style="font-family: var(--font-mono); font-size: 1.5rem; color: var(--color-primary); margin-bottom: 1.5rem; font-weight:700;">
+        {% if secret_prod != blank %}{{ secret_prod.price | money }}{% else %}$90.00{% endif %}
+      </div>
+      <button class="btn btn-primary" onclick="addSecretProductToBag()">ADD CLASSIFIED ITEM TO BAG</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Access Decryptor Board",
+  "settings": [
+    {
+      "type": "text",
+      "id": "passcode",
+      "label": "Passcode Key",
+      "default": "SAGEKEY01"
+    },
+    {
+      "type": "textarea",
+      "id": "initial_screen_text",
+      "label": "Initial Screen Log",
+      "default": "[ALERT: CLASSIFIED ARCHIVES DETECTED]\nSTATUS: SYSTEM LOCKED // DATA ENCRYPTED\nINPUT VIP ACCESS CODE PIN MATRIX TO REVEAL CLASSIFIED DROP ARCHIVE..."
+    },
+    {
+      "type": "product",
+      "id": "secret_product",
+      "label": "Secret Unlocked Product"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Access Decryptor Board",
+      "category": "Interactive"
+    }
+  ]
+}
+{% endschema %}

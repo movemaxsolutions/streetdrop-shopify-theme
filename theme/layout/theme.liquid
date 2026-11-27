@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="{{ canonical_url }}">
+  
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  <!-- Google Fonts & FontAwesome CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Inject CSS assets -->
+  {{ 'style.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+</head>
+<body>
+
+  <!-- Age Verification Overlay Panel -->
+  <div id="age-gateway" class="age-verifier-overlay">
+    <div class="age-verifier-card">
+      <div style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -0.04em; margin-bottom: 1.5rem; text-transform: uppercase;">
+        IDENTITY<br><span class="text-outline-glitch" style="-webkit-text-stroke: 1px var(--color-primary);">REQUIRED</span>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2.5rem; letter-spacing: 0.02em;">
+        ARE YOU 18 YEARS OR OLDER TO ENTER THE STREET SYNDICATE ARCHIVES?
+      </p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <button class="btn btn-primary" onclick="verifyAge(true)">[ YES / ENTER ]</button>
+        <button class="btn btn-outline" onclick="verifyAge(false)">[ NO / LEAVE ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom follow cursor nodes -->
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-ring"></div>
+  <div id="cursor-coord">X: 0 | Y: 0</div>
+
+  <!-- Predictive Search Panel -->
+  <div id="predictive-search" class="predictive-search-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <span class="edit-coord">[ SECURE ARCHIVE DATABASE ]</span>
+      <button id="search-close-btn" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <input type="text" id="predictive-search-input" class="search-input-field" data-translate="search_placeholder" placeholder="TYPE SEARCH MATRIX...">
+    <div id="search-results-list" class="predictive-results"></div>
+  </div>
+
+  <!-- TRENDY INTERACTIVE BACKGROUND MUSIC PLAYER -->
+  <div class="cyber-audio-player">
+    <div class="visualizer-bars">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+    
+    <div class="audio-track-info">
+      <span class="audio-track-title">SHIBUYA UNDERGROUND</span>
+      <span class="audio-track-status" id="audio-status">STATUS: MUTED</span>
+    </div>
+    
+    <div class="audio-controls">
+      <i class="fa-solid fa-play audio-btn" id="audio-play-btn"></i>
+    </div>
+  </div>
+
+  <!-- Promo Popup Overlay Box -->
+  <div id="promo-popup" class="promo-popup-overlay">
+    <div class="promo-popup-card">
+      <span class="promo-popup-close" onclick="closePromoPopup(false)">&times;</span>
+      <div style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: #fff; line-height: 1; letter-spacing: -0.04em; margin-bottom: 1rem; text-transform: uppercase;">
+        ENCRYPTED<br><span style="color: var(--color-primary);">DISCOUNT</span>
+      </div>
+      <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 2rem; letter-spacing: 0.02em;">
+        SUBSCRIBE TO THE TRANSMISSION FEED TO RECEIVE A 10% KEY FOR YOUR FIRST ACCESS SECURED DROP.
+      </p>
+      <form onsubmit="event.preventDefault(); closePromoPopup(true); alert('ACCESS CODE SECURED: SENT TO YOUR INBOX.');" style="display: flex; flex-direction: column; gap: 1rem;">
+        <input type="email" placeholder="ENTER E-MAIL ADDR..." required class="search-input-field" style="margin-bottom: 0; text-transform: uppercase;">
+        <button type="submit" class="btn btn-primary btn-full">[ RETRIEVE 10% DECRYPT KEY ]</button>
+      </form>
+      <div style="margin-top: 1.5rem; text-align: center;">
+        <span onclick="closePromoPopup(true)" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); cursor: pointer; text-decoration: underline; text-transform: uppercase;">[ BYPASS DECRYPTOR / NO DISCOUNT ]</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Announcement Bar -->
+  {% section 'announcement-bar' %}
+
+  <!-- Header -->
+  {% section 'header' %}
+
+  <!-- Main Content Layout Injection -->
+  <main role="main">
+    {{ content_for_layout }}
+  </main>
+
+  <!-- Footer -->
+  {% section 'footer' %}
+
+  <!-- Cart Drawer Overlay & Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>{{ 'cart.general.title' | t | default: 'YOUR BAG' }}</h2>
+      <div class="cart-close" id="cart-close">&times;</div>
+    </div>
+    
+    <!-- Free Shipping Progress Tracker -->
+    <div class="cart-upsell" id="shipping-progress-text">
+      <!-- Managed by javascript -->
+    </div>
+
+    <!-- Scrollable Items Area -->
+    <div class="cart-items" id="cart-items-container">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>{{ 'cart.general.subtotal' | t | default: 'SUBTOTAL' }}</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center;">Taxes, duties & shipping calculated at checkout.</p>
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <button type="submit" name="checkout" class="btn btn-primary btn-full">
+          {{ 'cart.general.checkout' | t | default: 'CHECK OUT // CONFIRM ORDER' }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-modal">
+    <div class="modal-container modal-container-large">
+      <div class="modal-close" id="quickview-close">&times;</div>
+      <div class="modal-body modal-body-content">
+        <!-- Injected by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  {% render 'size-guide' %}
+
+  <!-- Theme Main JS -->
+  {{ 'main.js' | asset_url | script_tag }}
+</body>
+</html>

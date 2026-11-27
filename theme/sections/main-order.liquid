@@ -1,0 +1,137 @@
+<main class="container" style="margin-top: 3rem; margin-bottom: 8rem;">
+
+  <!-- Breadcrumbs -->
+  <nav class="breadcrumbs-nav">
+    <a href="{{ routes.root_url }}" data-translate="home">HOME</a>
+    <span class="breadcrumbs-separator">/</span>
+    <a href="{{ routes.account_url }}">MY ARCHIVE</a>
+    <span class="breadcrumbs-separator">/</span>
+    <span>ORDER {{ order.name }}</span>
+  </nav>
+
+  <!-- Header -->
+  <div style="margin-top: 2rem; margin-bottom: 3rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-primary); letter-spacing: 0.2em; display: block; margin-bottom: 0.5rem;">[ ORDER RECORD // SECURE ARCHIVE ]</span>
+      <h1 style="font-size: clamp(2rem, 5vw, 4rem); line-height: 0.85; color: #fff; letter-spacing: -0.05em;">ORDER <span style="color: var(--color-primary);">{{ order.name }}</span></h1>
+      <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.5rem; letter-spacing: 0.05em;">PLACED ON {{ order.created_at | date: "%B %d, %Y at %H:%M" }}</div>
+    </div>
+    <a href="{{ routes.account_url }}" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s;" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-text-muted)'">
+      <i class="fa-solid fa-arrow-left"></i>
+      BACK TO ARCHIVE
+    </a>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: flex-start;">
+
+    <!-- Order items -->
+    <div>
+      <!-- Status bar -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem;">
+        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; position: relative;">
+          <div style="position: absolute; top: -9px; left: 15px; background: var(--color-surface); padding: 0 6px; font-family: var(--font-mono); font-size: 0.55rem; color: var(--color-text-muted); letter-spacing: 0.1em;">PAYMENT</div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;" style="color: {%- if order.financial_status == 'paid' -%}var(--color-primary){%- elsif order.financial_status == 'pending' -%}var(--color-accent){%- else -%}#f87171{%- endif -%};">
+            <span style="color: {%- if order.financial_status == 'paid' -%}var(--color-primary){%- elsif order.financial_status == 'pending' -%}var(--color-accent){%- else -%}#f87171{%- endif -%};">{{ order.financial_status | upcase }}</span>
+          </div>
+        </div>
+        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; position: relative;">
+          <div style="position: absolute; top: -9px; left: 15px; background: var(--color-surface); padding: 0 6px; font-family: var(--font-mono); font-size: 0.55rem; color: var(--color-text-muted); letter-spacing: 0.1em;">FULFILLMENT</div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase;">{{ order.fulfillment_status | default: 'PENDING' | upcase }}</div>
+        </div>
+        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; position: relative;">
+          <div style="position: absolute; top: -9px; left: 15px; background: var(--color-surface); padding: 0 6px; font-family: var(--font-mono); font-size: 0.55rem; color: var(--color-text-muted); letter-spacing: 0.1em;">ITEMS</div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: #fff;">{{ order.line_items.size }} {{ order.line_items.size | pluralize: 'ITEM', 'ITEMS' }}</div>
+        </div>
+      </div>
+
+      <!-- Line items -->
+      <div style="border: 1px solid var(--color-border); background: var(--color-surface); position: relative; margin-bottom: 2rem;">
+        <div style="position: absolute; top: -9px; left: 20px; background: var(--color-surface); padding: 0 8px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.1em;">[ SECURED ITEMS ]</div>
+        {%- for line_item in order.line_items -%}
+          <div style="display: grid; grid-template-columns: 90px 1fr; gap: 1.25rem; padding: 1.5rem; {%- unless forloop.last -%}border-bottom: 1px solid var(--color-border);{%- endunless -%}">
+            <div style="aspect-ratio: 1; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border);">
+              {%- if line_item.image -%}
+                <img src="{{ line_item.image | image_url: width: 150 }}" alt="{{ line_item.title | escape }}" style="width: 100%; height: 100%; object-fit: cover;">
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.12em; margin-bottom: 0.3rem;">{{ line_item.vendor | upcase }}</div>
+              <div style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; letter-spacing: -0.03em; text-transform: uppercase; line-height: 1.1;">{{ line_item.product.title | upcase }}</div>
+              {%- if line_item.variant.title != 'Default Title' -%}
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">{{ line_item.variant.title | upcase }}</div>
+              {%- endif -%}
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted);">QTY: {{ line_item.quantity }}</div>
+              <div style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--color-primary); font-weight: 700; margin-top: 0.5rem;">{{ line_item.final_line_price | money }}</div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+
+    <!-- Order summary sidebar -->
+    <div style="position: sticky; top: 120px;">
+
+      <!-- Shipping address -->
+      {%- if order.shipping_address -%}
+        <div style="border: 1px solid var(--color-border); background: var(--color-surface); padding: 1.5rem; margin-bottom: 1.5rem; position: relative;">
+          <div style="position: absolute; top: -9px; left: 20px; background: var(--color-surface); padding: 0 8px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.1em;">[ SHIP-TO COORDINATES ]</div>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #fff; line-height: 1.8; text-transform: uppercase; letter-spacing: 0.04em;">
+            <div>{{ order.shipping_address.name }}</div>
+            <div style="color: var(--color-text-muted);">{{ order.shipping_address.address1 }}</div>
+            {%- if order.shipping_address.address2 != blank -%}
+              <div style="color: var(--color-text-muted);">{{ order.shipping_address.address2 }}</div>
+            {%- endif -%}
+            <div style="color: var(--color-text-muted);">{{ order.shipping_address.city }}, {{ order.shipping_address.province_code }} {{ order.shipping_address.zip }}</div>
+            <div style="color: var(--color-text-muted);">{{ order.shipping_address.country }}</div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Order totals -->
+      <div style="border: 1px solid var(--color-border); background: var(--color-surface); padding: 1.5rem; position: relative;">
+        <div style="position: absolute; top: -9px; left: 20px; background: var(--color-surface); padding: 0 8px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-primary); letter-spacing: 0.1em;">[ ORDER TOTALS ]</div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem;">
+            <span style="color: var(--color-text-muted);">SUBTOTAL</span>
+            <span style="color: #fff;">{{ order.line_items_subtotal_price | money }}</span>
+          </div>
+          {%- if order.total_discounts > 0 -%}
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem;">
+              <span style="color: var(--color-text-muted);">DISCOUNTS</span>
+              <span style="color: var(--color-primary);">-{{ order.total_discounts | money }}</span>
+            </div>
+          {%- endif -%}
+          {%- for shipping_method in order.shipping_methods -%}
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem;">
+              <span style="color: var(--color-text-muted);">SHIPPING</span>
+              <span style="color: #fff;">{{ shipping_method.price | money }}</span>
+            </div>
+          {%- endfor -%}
+          {%- for tax_line in order.tax_lines -%}
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem;">
+              <span style="color: var(--color-text-muted);">TAX</span>
+              <span style="color: #fff;">{{ tax_line.price | money }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: -0.03em;">TOTAL</span>
+          <span style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--color-primary); letter-spacing: -0.04em; text-shadow: 0 0 10px rgba(210,255,0,0.2);">{{ order.total_price | money }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "Order Details",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ gift_card.initial_value | money_without_trailing_zeros }} {{ 'gift_cards.issued.title' | t }} — {{ shop.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  {{ 'style.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body style="background: var(--color-bg); min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <div class="container" style="max-width: 700px; text-align: center; padding: 4rem 2rem;">
+
+    <!-- Header -->
+    <a href="{{ routes.root_url }}" class="logo" style="display: inline-block; font-size: 2.5rem; margin-bottom: 3rem;">
+      STREET<span>SYNDICATE</span>
+    </a>
+
+    <div style="border: 1px solid var(--color-primary); padding: 3rem; position: relative; background: var(--color-surface);">
+      <div style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--color-bg); padding: 0 12px; font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-primary); letter-spacing: 0.15em; white-space: nowrap;">[ GIFT ACCESS TOKEN // SECURE TRANSMISSION ]</div>
+
+      <h1 style="font-size: clamp(2rem, 5vw, 3.5rem); color: #fff; margin-bottom: 0.5rem; line-height: 1;">
+        GIFT CARD
+      </h1>
+      <div style="font-family: var(--font-mono); font-size: 2.5rem; font-weight: 700; color: var(--color-primary); margin: 1.5rem 0; letter-spacing: -0.04em; text-shadow: 0 0 20px rgba(210,255,0,0.3);">
+        {{ gift_card.initial_value | money_without_trailing_zeros }}
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 2rem; letter-spacing: 0.1em;">
+        CURRENT BALANCE: {{ gift_card.balance | money }}
+      </div>
+
+      <!-- Barcode-style code display -->
+      <div style="background: #000; border: 1px solid var(--color-border); padding: 1.5rem; margin-bottom: 2rem;">
+        <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-text-muted); letter-spacing: 0.2em; margin-bottom: 0.75rem;">[ DECRYPT ACCESS CODE ]</div>
+        <div id="gift-card-code" style="font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700; color: var(--color-primary); letter-spacing: 0.2em; word-break: break-all;">
+          {{ gift_card.code | format_code }}
+        </div>
+      </div>
+
+      <!-- Copy button -->
+      <button onclick="copyGiftCardCode()" class="btn btn-primary" style="width: 100%; margin-bottom: 1.5rem;">
+        <i class="fa-solid fa-copy" style="margin-right: 0.5rem;"></i>
+        [ COPY ACCESS CODE ]
+      </button>
+
+      <!-- Gift card details -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; margin-bottom: 2rem;">
+        <div style="background: var(--color-bg); border: 1px solid var(--color-border); padding: 1rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.1em; margin-bottom: 0.3rem;">ISSUED TO</div>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #fff;">{{ gift_card.customer.name | default: 'BEARER' }}</div>
+        </div>
+        {%- unless gift_card.expires_on == blank -%}
+        <div style="background: var(--color-bg); border: 1px solid var(--color-border); padding: 1rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.1em; margin-bottom: 0.3rem;">EXPIRES ON</div>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent);">{{ gift_card.expires_on | date: "%Y.%m.%d" }}</div>
+        </div>
+        {%- endunless -%}
+      </div>
+
+      {% if gift_card.expired and gift_card.enabled %}
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-accent); text-align: center; border: 1px solid var(--color-accent); padding: 0.75rem;">[ ALERT: ACCESS TOKEN HAS EXPIRED ]</p>
+      {% endif %}
+      {% unless gift_card.enabled %}
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #f87171; text-align: center; border: 1px solid #f87171; padding: 0.75rem;">[ ALERT: ACCESS TOKEN DISABLED ]</p>
+      {% endunless %}
+
+      <!-- Print button -->
+      <div style="margin-top: 1.5rem;">
+        <a onclick="window.print()" href="#" class="btn btn-outline" style="font-size: 0.75rem; padding: 0.75rem 2rem;">
+          <i class="fa-solid fa-print" style="margin-right: 0.5rem;"></i>
+          PRINT RECORD
+        </a>
+      </div>
+    </div>
+
+    <!-- Go back to shop -->
+    <div style="margin-top: 2rem;">
+      <a href="{{ routes.root_url }}" class="btn btn-outline" style="font-size: 0.75rem;">
+        <i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i>
+        RETURN TO ARCHIVE
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function copyGiftCardCode() {
+      const code = "{{ gift_card.code }}";
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('[onclick="copyGiftCardCode()"]');
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-check" style="margin-right: 0.5rem;"></i> [ CODE SECURED // COPIED ]';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-copy" style="margin-right: 0.5rem;"></i> [ COPY ACCESS CODE ]';
+          }, 2500);
+        }
+      }).catch(() => {
+        alert("CODE: {{ gift_card.code | format_code }}");
+      });
+    }
+  </script>
+
+  {{ 'main.js' | asset_url | script_tag }}
+</body>
+</html>

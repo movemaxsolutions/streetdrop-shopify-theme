@@ -1,0 +1,153 @@
+<section class="lookbook-carousel-section" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="container">
+    <h2 style="font-size: 3rem; margin-bottom: 3rem; color: #fff; font-style: italic;">{{ section.settings.title }}</h2>
+    
+    <div class="lookbook-carousel-inner">
+      {%- for block in section.blocks -%}
+        <div class="lookbook-carousel-item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {%- else -%}
+            {%- assign mod_index = forloop.index | modulo: 4 -%}
+            {%- if mod_index == 1 -%}
+              <img src="{{ 'lookbook1_earthy.png' | asset_url }}" alt="Look 1" loading="lazy">
+            {%- elsif mod_index == 2 -%}
+              <img src="{{ 'lookbook.png' | asset_url }}" alt="Look 2" loading="lazy">
+            {%- elsif mod_index == 3 -%}
+              <img src="{{ 'lookbook2_earthy.png' | asset_url }}" alt="Look 3" loading="lazy">
+            {%- else -%}
+              <img src="{{ 'hero_earthy.png' | asset_url }}" alt="Look 4" loading="lazy">
+            {%- endif -%}
+          {%- endif -%}
+          <div class="carousel-overlay">
+            <span class="carousel-tag">{{ block.settings.tag | upcase }}</span>
+            <div class="carousel-title">{{ block.settings.title | upcase }}</div>
+          </div>
+        </div>
+      {%- else -%}
+        <!-- Fallbacks if no blocks configured -->
+        <div class="lookbook-carousel-item">
+          <img src="{{ 'lookbook1_earthy.png' | asset_url }}" alt="Look 1" loading="lazy">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// OUTLAW SAGE</span>
+            <div class="carousel-title">LOOK 01</div>
+          </div>
+        </div>
+        <div class="lookbook-carousel-item">
+          <img src="{{ 'lookbook.png' | asset_url }}" alt="Look 2" loading="lazy">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// ARCHITECTURAL SHADOWS</span>
+            <div class="carousel-title">LOOK 02</div>
+          </div>
+        </div>
+        <div class="lookbook-carousel-item">
+          <img src="{{ 'lookbook2_earthy.png' | asset_url }}" alt="Look 3" loading="lazy">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// LUXURY LEATHERS</span>
+            <div class="carousel-title">LOOK 03</div>
+          </div>
+        </div>
+        <div class="lookbook-carousel-item">
+          <img src="{{ 'hero_earthy.png' | asset_url }}" alt="Look 4" loading="lazy">
+          <div class="carousel-overlay">
+            <span class="carousel-tag">// QUILTED DETAILS</span>
+            <div class="carousel-title">LOOK 04</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lookbook Carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Metropolis Visuals // Season 01"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Lookbook Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "// OUTLAW SAGE"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "LOOK 01"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook Carousel",
+      "category": "Image",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "tag": "// OUTLAW SAGE",
+            "title": "LOOK 01"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "tag": "// ARCHITECTURAL SHADOWS",
+            "title": "LOOK 02"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "tag": "// LUXURY LEATHERS",
+            "title": "LOOK 03"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "tag": "// QUILTED DETAILS",
+            "title": "LOOK 04"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

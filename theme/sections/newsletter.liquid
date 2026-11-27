@@ -1,0 +1,58 @@
+<section class="container">
+  <div class="newsletter-section">
+    <div class="newsletter-grid">
+      <div>
+        {%- if section.settings.badge != blank -%}
+          <span class="badge badge-danger" style="margin-bottom: 1rem; display: inline-block;">{{ section.settings.badge | upcase }}</span>
+        {%- endif -%}
+        <h2>{{ section.settings.title }}</h2>
+        <p>{{ section.settings.text }}</p>
+      </div>
+      <div>
+        {%- form 'customer', class: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="email" name="contact[email]" value="{{ form.email }}" placeholder="YOUR EMAIL ADDRESS" required>
+          <button type="submit" class="btn btn-primary">{{ section.settings.btn_text }}</button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Text",
+      "default": "GET EXCLUSIVE ACCESS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "JOIN THE CLUB // NEVER MISS A DROP"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Paragraph text",
+      "default": "Subscribe to receive SMS & email notifications when drops go live. Members get early access checkout pins."
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Label",
+      "default": "SUBSCRIBE FOR EARLY PINS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

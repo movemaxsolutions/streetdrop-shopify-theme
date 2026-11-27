@@ -1,0 +1,323 @@
+<main class="container">
+  <!-- Breadcrumbs navigation -->
+  <nav class="breadcrumbs-nav">
+    <a href="{{ routes.root_url }}" data-translate="home">HOME</a>
+    <span class="breadcrumbs-separator">/</span>
+    <a href="/collections/all" data-translate="shop_all">SHOP ALL</a>
+    <span class="breadcrumbs-separator">/</span>
+    <span>{{ product.title | upcase }}</span>
+  </nav>
+
+  <div class="product-detail-layout" style="margin-top: 1.5rem;">
+    <!-- Media Gallery -->
+    <div class="product-media-gallery">
+      <div class="product-main-image" id="product-zoom-wrapper">
+        {%- if product.selected_or_first_available_variant.featured_image -%}
+          <img id="main-product-img" src="{{ product.selected_or_first_available_variant.featured_image | image_url: width: 1000 }}" alt="{{ product.title | escape }}">
+        {%- elsif product.featured_image -%}
+          <img id="main-product-img" src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.title | escape }}">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+      
+      <div class="product-thumbnails">
+        {%- if product.images.size > 0 -%}
+          {%- for image in product.images -%}
+            <div class="product-thumbnail {% if forloop.first %}active{% endif %}" onclick="switchShopifyMedia('image', '{{ image | image_url: width: 1000 }}', this)">
+              <img src="{{ image | image_url: width: 200 }}" alt="{{ product.title | escape }}">
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+        <!-- Cyber Brutalist Video Stream simulator slide -->
+        <div class="product-thumbnail" onclick="switchShopifyMedia('video', '', this)">
+          <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #000; color: var(--color-primary); font-family: var(--font-mono); font-size: 0.65rem; border: 1px solid var(--color-border);">
+            <i class="fa-solid fa-play" style="margin-right: 4px;"></i> VIDEO
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="product-info-panel">
+      <div id="preorder-badge-container" style="margin-bottom: 0.5rem;">
+        {%- if product.tags contains 'preorder' or product.metafields.custom.preorder -%}
+          <span class="cart-badge-preorder">[ PRE-ORDER: SHIPS IN 3 WEEKS ]</span>
+        {%- endif -%}
+      </div>
+      <div class="product-brand">{{ product.vendor | default: 'STREET SYNDICATE' }}</div>
+      <h1 class="product-title">{{ product.title }}</h1>
+      
+      <div class="product-price-section">
+        <span id="detail-price">{{ product.selected_or_first_available_variant.price | money }}</span>
+        {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+          <span class="compare-price" id="detail-compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+
+      <p class="product-desc">
+        {{ product.description }}
+      </p>
+
+      {%- form 'product', product, id: 'product-form-installment', class: 'installment-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" id="selected-variant-id">
+
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div class="product-option">
+              <div class="product-option-title">
+                <span>SELECT {{ option.name | upcase }}</span>
+                {%- if option.name contains 'Size' or option.name contains 'size' -%}
+                  <span class="size-guide-trigger" onclick="openSizeGuide()">SIZE CHART // DETAILS</span>
+                {%- endif -%}
+              </div>
+              
+              <div class="swatch-group">
+                {%- for value in option.values -%}
+                  <label class="swatch {% if option.selected_value == value %}selected{% endif %}" onclick="selectProductOption(this, '{{ option.name }}', '{{ value | escape }}')">
+                    <input type="radio" name="options[{{ option.name }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %} style="display: none;">
+                    {{ value }}
+                  </label>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <!-- Stock Depletion Bar -->
+        <div class="stock-meter-wrapper">
+          <div class="stock-text-row">
+            <span>STOCK DEPLETER SIGNAL: ACTIVE</span>
+            <span style="color: var(--color-primary); font-weight: 700;" id="variant-stock-count">
+              {%- if product.selected_or_first_available_variant.inventory_management != blank and product.selected_or_first_available_variant.inventory_quantity > 0 -%}
+                {{ product.selected_or_first_available_variant.inventory_quantity }} ITEMS LEFT
+              {%- else -%}
+                LIMITED RUN // SECTOR CRITICAL
+              {%- endif -%}
+            </span>
+          </div>
+          <div class="stock-progress-bar-bg">
+            <div class="stock-progress-bar-fill" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <!-- Quantity & Add Button -->
+        <div class="qty-selector-group">
+          <div class="qty-selector">
+            <button type="button" class="qty-btn" onclick="adjustProductQty(-1)">-</button>
+            <input type="number" name="quantity" class="qty-input" id="detail-qty" value="1" min="1" readonly>
+            <button type="button" class="qty-btn" onclick="adjustProductQty(1)">+</button>
+          </div>
+          
+          {%- if product.available -%}
+            <button type="submit" name="add" class="btn btn-primary" style="flex-grow: 1;">
+              ADD TO BAG // SECURE ITEM
+            </button>
+          {%- else -%}
+            <button type="button" class="btn btn-outline btn-full" disabled style="flex-grow: 1;">
+              SOLD OUT
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+
+      <!-- Product Accordion Panels -->
+      <div class="product-details-accordion">
+        <div class="accordion-item active">
+          <div class="accordion-header">PRODUCT DETAILS <i class="fa-solid fa-plus"></i></div>
+          <div class="accordion-content">
+            {{ section.settings.details_tab_content | default: "Heavyweight organic pre-shrunk cotton fabric, detailed tonal embroidery finish, structured oversized drop shoulder fit. Crafted for comfort." }}
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">SHIPPING & DROPS <i class="fa-solid fa-plus"></i></div>
+          <div class="accordion-content">
+            {{ section.settings.shipping_tab_content | default: "This capsule run is strictly limited. Order fulfillment starts in 3-5 business days. Transit times computed at checkout page." }}
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">CARE INSTRUCTIONS <i class="fa-solid fa-plus"></i></div>
+          <div class="accordion-content">
+            Machine wash cold inside out with similar colors. Hang dry or tumble dry low. Do not iron directly on the graphic print design surfaces.
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Secure Badges -->
+      <div class="trust-badges-grid">
+        <div class="trust-badge-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>SECURE GATE</span>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span>EXPRESS COURIER</span>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>30D EXCHANGE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const productVariants = {{ product.variants | json }};
+  const currencySymbol = "{{ 0 | money | replace: '0', '' | replace: '.00', '' | replace: ',00', '' | strip }}";
+
+  function switchShopifyMedia(type, src, element) {
+    const mainMediaContainer = document.querySelector('.product-main-image');
+    if (!mainMediaContainer) return;
+    
+    if (type === 'image') {
+      mainMediaContainer.innerHTML = `<img id="main-product-img" src="${src}" alt="Product Image">`;
+      if (window.initProductPageFeatures) {
+        window.initProductPageFeatures();
+      }
+    } else {
+      mainMediaContainer.innerHTML = `
+        <div style="width: 100%; height: 100%; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; position: relative; border: 1px solid var(--color-border);">
+          <div class="edit-coord" style="position: absolute; top: 1rem; left: 1rem;">[ TRANSMISSION // STREAMING VIDEO ]</div>
+          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem;"></i>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted);">STREAMING APEX CAM DECK v1.02...</div>
+        </div>
+      `;
+    }
+    
+    document.querySelectorAll('.product-thumbnail').forEach(t => t.classList.remove('active'));
+    element.classList.add('active');
+  }
+
+  function selectProductOption(element, optionName, optionValue) {
+    const swatchGroup = element.parentElement;
+    swatchGroup.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+    element.classList.add('selected');
+    
+    const input = element.querySelector('input');
+    if (input) {
+      input.checked = true;
+    }
+
+    // Find selected option values
+    const selectedValues = [];
+    document.querySelectorAll('.swatch-group').forEach(group => {
+      const selectedSwatch = group.querySelector('.swatch.selected');
+      if (selectedSwatch) {
+        const radio = selectedSwatch.querySelector('input');
+        if (radio) {
+          selectedValues.push(radio.value);
+        } else {
+          selectedValues.push(selectedSwatch.textContent.trim());
+        }
+      }
+    });
+
+    // Find matching variant
+    const matchedVariant = productVariants.find(variant => {
+      return variant.options.every((optVal, idx) => {
+        return optVal === selectedValues[idx];
+      });
+    });
+
+    if (matchedVariant) {
+      // Update selected variant input
+      const variantInput = document.getElementById('selected-variant-id');
+      if (variantInput) variantInput.value = matchedVariant.id;
+
+      // Update price
+      const priceEl = document.getElementById('detail-price');
+      if (priceEl) {
+        priceEl.textContent = currencySymbol + (matchedVariant.price / 100).toFixed(2);
+      }
+
+      // Update compare price
+      const comparePriceEl = document.getElementById('detail-compare-price');
+      if (comparePriceEl) {
+        if (matchedVariant.compare_at_price && matchedVariant.compare_at_price > matchedVariant.price) {
+          comparePriceEl.textContent = currencySymbol + (matchedVariant.compare_at_price / 100).toFixed(2);
+          comparePriceEl.style.display = 'inline-block';
+        } else {
+          comparePriceEl.style.display = 'none';
+        }
+      }
+
+      // Update stock/availability message
+      const stockCountEl = document.getElementById('variant-stock-count');
+      if (stockCountEl) {
+        if (matchedVariant.inventory_management && matchedVariant.inventory_quantity > 0) {
+          stockCountEl.textContent = matchedVariant.inventory_quantity + ' ITEMS LEFT';
+        } else if (matchedVariant.available) {
+          stockCountEl.textContent = 'LIMITED RUN // SECTOR CRITICAL';
+        } else {
+          stockCountEl.textContent = 'OUT OF STOCK';
+        }
+      }
+
+      // Update progress bar fill
+      const fillEl = document.querySelector('.stock-progress-bar-fill');
+      if (fillEl) {
+        if (matchedVariant.inventory_quantity > 0) {
+          const percentage = Math.min(100, Math.max(5, (matchedVariant.inventory_quantity / 50) * 100));
+          fillEl.style.width = percentage + '%';
+        } else if (matchedVariant.available) {
+          fillEl.style.width = '20%';
+        } else {
+          fillEl.style.width = '0%';
+        }
+      }
+
+      // Update Add to Bag button
+      const qtyGroup = document.querySelector('.qty-selector-group');
+      if (qtyGroup) {
+        const submitBtn = qtyGroup.querySelector('button[type="submit"]');
+        const disabledBtn = qtyGroup.querySelector('button[disabled]');
+        if (matchedVariant.available) {
+          if (disabledBtn) {
+            disabledBtn.type = 'submit';
+            disabledBtn.removeAttribute('disabled');
+            disabledBtn.className = 'btn btn-primary';
+            disabledBtn.style.flexGrow = '1';
+            disabledBtn.textContent = 'ADD TO BAG // SECURE ITEM';
+          }
+        } else {
+          if (submitBtn) {
+            submitBtn.type = 'button';
+            submitBtn.setAttribute('disabled', 'disabled');
+            submitBtn.className = 'btn btn-outline btn-full';
+            submitBtn.style.flexGrow = '1';
+            submitBtn.textContent = 'SOLD OUT';
+          }
+        }
+      }
+    }
+  }
+
+  function adjustProductQty(amount) {
+    const input = document.getElementById('detail-qty');
+    let val = parseInt(input.value) + amount;
+    if (val < 1) val = 1;
+    input.value = val;
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "details_tab_content",
+      "label": "Details Accordion Content",
+      "default": "Heavyweight organic cotton, customized embroidery detailing, structured drop shoulders box fit."
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_tab_content",
+      "label": "Shipping Accordion Content",
+      "default": "Strictly limited capsule drop. Shipments commence in 3-5 business days."
+    }
+  ]
+}
+{% endschema %}
+

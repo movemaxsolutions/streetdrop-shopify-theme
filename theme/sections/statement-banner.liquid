@@ -1,0 +1,68 @@
+<section class="statement-banner" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem; background-color: {{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="statement-text" style="color: {{ section.settings.text_color }};">{{ section.settings.statement_text | upcase }}</div>
+    <p style="color: {{ section.settings.subtext_color }}; font-family: var(--font-mono); font-size: 1rem; font-weight: 600; letter-spacing: 0.15em;">{{ section.settings.subtext | upcase }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Statement Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "statement_text",
+      "label": "Statement Text",
+      "default": "NO MERCY ON THE GRID."
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "STREET SYNDICATE EDITORIAL // MUTED ESSENTIALS"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0e0e10"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Statement Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#d2ff00"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Statement Banner",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

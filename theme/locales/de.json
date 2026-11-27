@@ -1,0 +1,9 @@
+{
+  "cart": {
+    "general": {
+      "title": "IHR WARENKORB",
+      "subtotal": "ZWISCHENSUMME",
+      "checkout": "BESTELLUNG ABSCHLIESSEN"
+    }
+  }
+}

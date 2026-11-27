@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOP ALL // STREET SYNDICATE</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Custom follow cursor nodes -->
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-ring"></div>
+  <div id="cursor-coord">X: 0 | Y: 0</div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="marquee-content">
+      <span>VIP MEMBERS CHECKOUT KEY SENT VIA SMS</span>
+      <span>•</span>
+      <span>FREE WORLDWIDE SHIPPING OVER $150</span>
+      <span>•</span>
+      <span>LIMITED EDITION PIECES // CYBER COLLECTION 01</span>
+      <span>•</span>
+      <span>NO RESTOCKS ON SOLD OUT ITEMS</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        STREET<span>SYNDICATE</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" data-translate="home">HOME</a></li>
+          <li class="mega-menu-trigger">
+            <a href="collection.html" class="active"><span data-translate="shop_all">SHOP ALL</span> <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 3px;"></i></a>
+            <div class="mega-menu">
+              <div>
+                <div class="mega-menu-col-title" data-translate="shop_all">SHOP ALL</div>
+                <ul class="mega-menu-links">
+                  <li><a href="collection.html">ALL RELEASES</a></li>
+                  <li><a href="collection.html">OUTERWEAR // JACKETS</a></li>
+                  <li><a href="collection.html">TOPS // HOODIES & TEES</a></li>
+                  <li><a href="collection.html">BOTTOMS // CARGO PANTS</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="mega-menu-col-title">INFORMATION</div>
+                <ul class="mega-menu-links">
+                  <li><a href="about.html" data-translate="manifesto">MANIFESTO</a></li>
+                  <li><a href="blog.html">BLOG ARCHIVES</a></li>
+                  <li><a href="faq.html">FAQ BOARD</a></li>
+                  <li><a href="contact.html" data-translate="communications">COMMUNICATIONS</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu-promo">
+                <div>
+                  <div class="edit-coord" style="margin-bottom: 0.5rem;">[ LIVE DROP ]</div>
+                  <h4 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 0.5rem;">CYBER CAPSULE 01</h4>
+                  <p style="font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.4; font-family: var(--font-body);">Secure high-density canvas textures and soft washed cotton fleece before locking.</p>
+                </div>
+                <a href="product.html?id=1" class="btn btn-primary btn-full" style="font-size: 0.75rem; padding: 0.6rem 0; margin-top: 1rem;" data-translate="explore">EXPLORE RELEASES</a>
+              </div>
+            </div>
+          </li>
+          <li><a href="product.html?id=1" data-translate="hot_drop">HOT DROP</a></li>
+          <li><a href="about.html" data-translate="manifesto">MANIFESTO</a></li>
+          <li><a href="contact.html" data-translate="communications">COMMUNICATIONS</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-icon-btn" id="search-toggle-btn" style="margin-right: 1.5rem;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <div class="header-icon" id="cart-icon">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge-count" style="display: none;">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Predictive Search Panel -->
+  <div id="predictive-search" class="predictive-search-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <span class="edit-coord">[ SECURE ARCHIVE DATABASE ]</span>
+      <button id="search-close-btn" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.1rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <input type="text" id="predictive-search-input" class="search-input-field" data-translate="search_placeholder" placeholder="TYPE SEARCH MATRIX...">
+    <div id="search-results-list" class="predictive-results"></div>
+  </div>
+
+  <!-- Collection Body -->
+  <main class="container">
+    <!-- Breadcrumbs row -->
+    <nav class="breadcrumbs-nav">
+      <a href="index.html" data-translate="home">HOME</a>
+      <span class="breadcrumbs-separator">/</span>
+      <span data-translate="shop_all">SHOP ALL</span>
+    </nav>
+
+    <div class="page-header" style="text-align: left; margin-top: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem;">
+      <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">CAPSULE 01 // VOLT</span>
+      <h1 class="page-title" style="font-size: 3.5rem; margin-bottom: 0.5rem; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;">CYBER COLLECTION DROPS</h1>
+      <p style="color: var(--color-text-muted); font-size: 1.05rem;">Explore details and remaining stocks of our limited series runs.</p>
+    </div>
+
+    <div class="collection-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar">
+        <div class="filter-group">
+          <h4 class="filter-title">CATEGORIES</h4>
+          <ul class="filter-list">
+            <li class="filter-item"><input type="checkbox" value="OUTERWEAR"> OUTERWEAR // JACKETS</li>
+            <li class="filter-item"><input type="checkbox" value="TOPS"> TOPS // HOODIES & TEES</li>
+            <li class="filter-item"><input type="checkbox" value="BOTTOMS"> BOTTOMS // CARGO PANTS</li>
+          </ul>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">SIZES</h4>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
+            <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface);">S</div>
+            <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface);">M</div>
+            <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface);">L</div>
+            <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface);">XL</div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">STOCK STATE</h4>
+          <ul class="filter-list">
+            <li class="filter-item"><input type="checkbox"> IN STOCK ONLY</li>
+            <li class="filter-item"><input type="checkbox"> OUT OF STOCK</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Collection Content -->
+      <div>
+        <div class="collection-toolbar">
+          <div class="collection-count">SHOWING 4 PRODUCTS</div>
+          <div class="sort-selector">
+            <select id="collection-sort">
+              <option value="featured">SORT: FEATURED</option>
+              <option value="price-low">PRICE: LOW TO HIGH</option>
+              <option value="price-high">PRICE: HIGH TO LOW</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <!-- Product 1 -->
+          <div class="product-card">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-meta">
+                <span class="serial-badge">SD-01-HDE</span>
+              </span>
+              <img src="assets/cyber_hoodie.png" alt="CYBER HEAVYWEIGHT HOODIE">
+              
+              <!-- Variant Selector Hover Drawer -->
+              <div class="product-card-overlay">
+                <div class="size-selector-title">QUICK SIZE ADD</div>
+                <div class="size-selector-options">
+                  <div class="size-option-btn" onclick="addToCart(1, 1, 'S')">S</div>
+                  <div class="size-option-btn" onclick="addToCart(1, 1, 'M')">M</div>
+                  <div class="size-option-btn" onclick="addToCart(1, 1, 'L')">L</div>
+                  <div class="size-option-btn" onclick="addToCart(1, 1, 'XL')">XL</div>
+                </div>
+                <div class="quick-action-buttons">
+                  <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=1'">DETAILS</button>
+                  <button class="btn btn-outline" onclick="openQuickView(1)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-vendor">STREET SYNDICATE</span>
+              <h3 class="product-title-link"><a href="product.html?id=1">CYBER HEAVYWEIGHT HOODIE</a></h3>
+              <div class="product-price-row">$120.00</div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="product-card">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-meta">
+                <span class="serial-badge">SD-01-TEE</span>
+              </span>
+              <img src="assets/cyber_tee.png" alt="GLITCH GRAPHIC TEE">
+              
+              <!-- Variant Selector Hover Drawer -->
+              <div class="product-card-overlay">
+                <div class="size-selector-title">QUICK SIZE ADD</div>
+                <div class="size-selector-options">
+                  <div class="size-option-btn" onclick="addToCart(2, 1, 'M')">M</div>
+                  <div class="size-option-btn" onclick="addToCart(2, 1, 'L')">L</div>
+                  <div class="size-option-btn" onclick="addToCart(2, 1, 'XL')">XL</div>
+                </div>
+                <div class="quick-action-buttons">
+                  <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=2'">DETAILS</button>
+                  <button class="btn btn-outline" onclick="openQuickView(2)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-vendor">STREET SYNDICATE</span>
+              <h3 class="product-title-link"><a href="product.html?id=2">GLITCH GRAPHIC TEE</a></h3>
+              <div class="product-price-row">$65.00 <span class="compare-price-tag">$85.00</span></div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="product-card">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-meta">
+                <span class="serial-badge">SD-01-CRG</span>
+              </span>
+              <img src="assets/cyber_cargo.png" alt="TACTICAL UTILITY PANTS">
+              
+              <!-- Variant Selector Hover Drawer -->
+              <div class="product-card-overlay">
+                <div class="size-selector-title">QUICK SIZE ADD</div>
+                <div class="size-selector-options">
+                  <div class="size-option-btn" onclick="addToCart(3, 1, '30')">30</div>
+                  <div class="size-option-btn" onclick="addToCart(3, 1, '32')">32</div>
+                  <div class="size-option-btn" onclick="addToCart(3, 1, '34')">34</div>
+                  <div class="size-option-btn" onclick="addToCart(3, 1, '36')">36</div>
+                </div>
+                <div class="quick-action-buttons">
+                  <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=3'">DETAILS</button>
+                  <button class="btn btn-outline" onclick="openQuickView(3)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-vendor">STREET SYNDICATE</span>
+              <h3 class="product-title-link"><a href="product.html?id=3">TACTICAL UTILITY PANTS</a></h3>
+              <div class="product-price-row">$140.00</div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="product-card">
+            <div class="product-card-image-wrapper">
+              <span class="product-card-meta">
+                <span class="serial-badge">SD-01-BMB</span>
+              </span>
+              <img src="assets/cyber_jacket.png" alt="METALLIC PUFFER JACKET">
+              
+              <!-- Variant Selector Hover Drawer -->
+              <div class="product-card-overlay">
+                <div class="size-selector-title">QUICK SIZE ADD</div>
+                <div class="size-selector-options">
+                  <div class="size-option-btn" onclick="addToCart(4, 1, 'S')">S</div>
+                  <div class="size-option-btn" onclick="addToCart(4, 1, 'M')">M</div>
+                  <div class="size-option-btn" onclick="addToCart(4, 1, 'L')">L</div>
+                  <div class="size-option-btn" onclick="addToCart(4, 1, 'XL')">XL</div>
+                </div>
+                <div class="quick-action-buttons">
+                  <button class="btn btn-primary btn-full" onclick="window.location.href='product.html?id=4'">DETAILS</button>
+                  <button class="btn btn-outline" onclick="openQuickView(4)" style="aspect-ratio: 1; padding: 0; width: 44px; height: 44px;">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-vendor">STREET SYNDICATE</span>
+              <h3 class="product-title-link"><a href="product.html?id=4">METALLIC PUFFER JACKET</a></h3>
+              <div class="product-price-row">$185.00 <span class="compare-price-tag">$220.00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo">
+          <a href="index.html" class="logo" style="font-size: 3rem;">STREET<span>SYNDICATE</span></a>
+          <p style="color: var(--color-text-muted); margin-top: 1.5rem; max-width: 380px; font-size: 0.95rem; line-height: 1.6;">
+            A premium, high-density editorial theme built for Shopify brands. Structural design layouts, responsive code, and minimalist typography.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">ARCHIVES</h4>
+          <ul class="footer-links">
+            <li><a href="collection.html">ALL RELEASES</a></li>
+            <li><a href="collection.html">OUTERWEAR</a></li>
+            <li><a href="collection.html">TOPS // TEES</a></li>
+            <li><a href="collection.html">BOTTOMS // CARGO</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">SUPPORT</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">COMMUNICATIONS</a></li>
+            <li><a href="about.html">MANIFESTO</a></li>
+            <li><a href="#">SHIPPING INFO</a></li>
+            <li><a href="#">VIP FAQ BOARD</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Enhanced Live status & Settings Metadata Dashboard -->
+      <div class="footer-meta-row">
+        <div class="footer-meta-item">
+          <span class="dot-live"></span>
+          <span>SYSTEM STATUS: SHIBUYA_GATEWAY // ONLINE</span>
+        </div>
+        <div class="footer-meta-item">
+          <span>REGION: WORLDWIDE // CURRENCY: USD ($)</span>
+        </div>
+        <div class="footer-meta-item">
+          <span data-translate="communications">COMMUNICATIONS</span>:
+          <select class="language-select-dropdown" style="margin-left: 0.5rem; border: 1px solid var(--color-border); background: #000; color: #fff; font-family: var(--font-mono); font-size: 0.7rem;">
+            <option value="EN">EN (ENGLISH)</option>
+            <option value="FR">FR (FRANÇAIS)</option>
+            <option value="IT">IT (ITALIANO)</option>
+            <option value="DE">DE (DEUTSCH)</option>
+            <option value="ES">ES (ESPAÑOL)</option>
+          </select>
+        </div>
+        <div class="footer-meta-item">
+          <span>LATENCY: 12MS // FPS: 60.00</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 STREET SYNDICATE THEME. ALL RIGHTS RESERVED.</div>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-discord"></i></a>
+          <button class="scroll-apex-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">[ SCROLL TO APEX ]</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay & Drawer -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>YOUR BAG</h2>
+      <div class="cart-close" id="cart-close">&times;</div>
+    </div>
+    
+    <!-- Free Shipping Progress Tracker -->
+    <div class="cart-upsell" id="shipping-progress-text">
+      Add items to unlock <strong>FREE WORLDWIDE SHIPPING</strong>
+    </div>
+
+    <!-- Scrollable Items Area -->
+    <div class="cart-items" id="cart-items-container">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span data-translate="subtotal">SUBTOTAL</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-bottom: 1.5rem; text-align: center;">Taxes, duties & shipping calculated at checkout.</p>
+      <button class="btn btn-primary btn-full" onclick="alert('PROCEEDING TO CHECKOUT SIMULATION...')" data-translate="checkout">CHECK OUT // CONFIRM ORDER</button>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-modal">
+    <div class="modal-container modal-container-large">
+      <div class="modal-close" id="quickview-close">&times;</div>
+      <div class="modal-body modal-body-content">
+        <!-- Injected by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-overlay" id="sizeguide-modal">
+    <div class="modal-container">
+      <div class="modal-close" id="sizeguide-close">&times;</div>
+      <div class="modal-body">
+        <h2 class="modal-title">SIZE CHART & DETAILS</h2>
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--color-border); font-family: var(--font-display); font-size: 1.1rem;">
+              <th style="padding: 1rem 0.5rem;">SIZE</th>
+              <th style="padding: 1rem 0.5rem;">CHEST (INCHES)</th>
+              <th style="padding: 1rem 0.5rem;">LENGTH (INCHES)</th>
+              <th style="padding: 1rem 0.5rem;">SLEEVE (INCHES)</th>
+            </tr>
+          </thead>
+          <tbody style="font-family: var(--font-mono); font-size: 0.95rem;">
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">S</td>
+              <td style="padding: 1rem 0.5rem;">44</td>
+              <td style="padding: 1rem 0.5rem;">26.5</td>
+              <td style="padding: 1rem 0.5rem;">32.5</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">M</td>
+              <td style="padding: 1rem 0.5rem;">46</td>
+              <td style="padding: 1rem 0.5rem;">27.5</td>
+              <td style="padding: 1rem 0.5rem;">33.5</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">L</td>
+              <td style="padding: 1rem 0.5rem;">48</td>
+              <td style="padding: 1rem 0.5rem;">28.5</td>
+              <td style="padding: 1rem 0.5rem;">34.5</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border);">
+              <td style="padding: 1rem 0.5rem; font-weight: 700;">XL</td>
+              <td style="padding: 1rem 0.5rem;">50</td>
+              <td style="padding: 1rem 0.5rem;">29.5</td>
+              <td style="padding: 1rem 0.5rem;">35.5</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--color-text-muted);">
+          *Measurements refer to the body sizing. Fits oversized/boxy format. If you prefer standard fit, size down one tier.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRENDY INTERACTIVE BACKGROUND MUSIC PLAYER -->
+  <div class="cyber-audio-player">
+    <div class="visualizer-bars">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+    
+    <div class="audio-track-info">
+      <span class="audio-track-title">SHIBUYA UNDERGROUND</span>
+      <span class="audio-track-status" id="audio-status">STATUS: MUTED</span>
+    </div>
+    
+    <div class="audio-controls">
+      <i class="fa-solid fa-play audio-btn" id="audio-play-btn"></i>
+    </div>
+  </div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

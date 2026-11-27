@@ -1,0 +1,70 @@
+<section class="container before-after-slider-container" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="section-header">
+    <div>
+      {%- if section.settings.badge != blank -%}
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">{{ section.settings.badge }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+  </div>
+  <div class="before-after-wrapper">
+    <img src="{% if section.settings.image_before != blank %}{{ section.settings.image_before | image_url: width: 1400 }}{% else %}{{ 'lookbook.png' | asset_url }}{% endif %}" class="slider-img" alt="Before Image">
+    <img src="{% if section.settings.image_after != blank %}{{ section.settings.image_after | image_url: width: 1400 }}{% else %}{{ 'lookbook2_earthy.png' | asset_url }}{% endif %}" class="slider-img slider-img-after" alt="After Image">
+    <div class="slider-bar"></div>
+    <div class="slider-handle"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before/After Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Tagline",
+      "default": "FABRIC EVOLUTION // TEXTURE COMPARISON"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "WASHED COTTON VS RAW DENIM // 04"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "Before Image (Raw Texture)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "After Image (Washed/Processed)"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before/After Slider",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

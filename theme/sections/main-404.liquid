@@ -1,0 +1,87 @@
+<main style="min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+
+  <!-- Glitch background text -->
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden;">
+    <span style="font-family: var(--font-display); font-size: clamp(12rem, 25vw, 22rem); font-weight: 900; color: rgba(210,255,0,0.025); letter-spacing: -0.05em; user-select: none; line-height: 1;">404</span>
+  </div>
+
+  <div class="container" style="text-align: center; position: relative; z-index: 2; padding: 4rem 2rem;">
+
+    <!-- System badge -->
+    <div style="display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-primary); letter-spacing: 0.2em; border: 1px solid var(--color-border); padding: 0.5rem 1.25rem; margin-bottom: 2.5rem; background: var(--color-surface);">
+      <span style="width: 6px; height: 6px; background: #f87171; border-radius: 50%; animation: pulse 1s infinite; box-shadow: 0 0 6px #f87171;"></span>
+      SYS_ERROR: 404 // MATRIX ROUTE NOT FOUND
+    </div>
+
+    <!-- 404 Heading with glitch effect -->
+    <h1 style="font-size: clamp(5rem, 14vw, 11rem); line-height: 0.85; color: #fff; margin-bottom: 1rem; letter-spacing: -0.06em; position: relative;">
+      <span style="color: var(--color-primary); text-shadow: 0 0 30px rgba(210,255,0,0.3);">4</span>0<span style="color: var(--color-accent); text-shadow: 0 0 20px rgba(0,229,255,0.3);">4</span>
+    </h1>
+
+    <div style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--color-text-muted); margin-bottom: 1rem; letter-spacing: 0.05em;">
+      PAGE NOT FOUND // ROUTE DECRYPTION FAILED
+    </div>
+
+    <p style="color: var(--color-text-muted); font-size: 1rem; line-height: 1.7; max-width: 520px; margin: 0 auto 3rem; font-weight: 300;">
+      The archive coordinates you entered do not match any active sector. The page may have been moved, deleted, or the URL path may be incorrect.
+    </p>
+
+    <!-- Status box -->
+    <div style="max-width: 550px; margin: 0 auto 3rem; background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.5rem; text-align: left; position: relative;">
+      <div style="position: absolute; top: -9px; left: 20px; background: var(--color-bg); padding: 0 8px; font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-text-muted); letter-spacing: 0.1em;">[ DIAGNOSTIC REPORT ]</div>
+      <div style="display: flex; flex-direction: column; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.78rem;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.6rem;">
+          <span style="color: var(--color-text-muted);">STATUS CODE</span>
+          <span style="color: #f87171; font-weight: 700;">404 ERROR</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 0.6rem;">
+          <span style="color: var(--color-text-muted);">REQUESTED URL</span>
+          <span style="color: var(--color-primary); font-size: 0.7rem; overflow: hidden; text-overflow: ellipsis; max-width: 200px;">{{ request.path }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--color-text-muted);">SUGGESTED ACTION</span>
+          <span style="color: var(--color-accent);">RETURN TO ARCHIVE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 4rem;">
+      <a href="{{ routes.root_url }}" class="btn btn-primary">
+        <i class="fa-solid fa-house" style="margin-right: 0.5rem;"></i>
+        RETURN TO HOME
+      </a>
+      <a href="/collections/all" class="btn btn-outline">
+        SHOP ALL DROPS
+      </a>
+    </div>
+
+    <!-- Quick links grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; max-width: 700px; margin: 0 auto;">
+      <a href="/collections/all" style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; transition: all 0.2s; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-decoration: none;">
+        <i class="fa-solid fa-shirt" style="font-size: 1.5rem; color: var(--color-primary);"></i>
+        ALL RELEASES
+      </a>
+      <a href="/pages/about" style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; transition: all 0.2s; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-decoration: none;">
+        <i class="fa-solid fa-scroll" style="font-size: 1.5rem; color: var(--color-primary);"></i>
+        MANIFESTO
+      </a>
+      <a href="/blogs/news" style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; transition: all 0.2s; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-decoration: none;">
+        <i class="fa-solid fa-newspaper" style="font-size: 1.5rem; color: var(--color-primary);"></i>
+        BLOG ARCHIVES
+      </a>
+      <a href="/pages/contact" style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; transition: all 0.2s; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted); letter-spacing: 0.1em; text-decoration: none;">
+        <i class="fa-solid fa-tower-broadcast" style="font-size: 1.5rem; color: var(--color-primary);"></i>
+        CONTACT
+      </a>
+    </div>
+
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+{
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "bg_color": "#1B3629",
+          "text_color": "#FFFFFF",
+          "speed": 25
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "STREET DROP",
+          "menu": "main-menu"
+        }
+      }
+    },
+    "settings": {
+      "color_bg": "#F5F2EB",
+      "color_surface": "#FFFFFF",
+      "color_surface_muted": "#EBE7DF",
+      "color_primary": "#1B3629",
+      "color_accent": "#B66E4F",
+      "color_text": "#1E1C1A",
+      "color_text_muted": "#767A6B",
+      "color_border": "#DFDBCF",
+      "enable_password_drop_mode": false,
+      "drop_timer_date": "2026-07-01 18:00:00",
+      "vip_password": "SAGEKEY01",
+      "enable_cart_drawer": true,
+      "free_shipping_threshold": 150
+    }
+  }
+}

@@ -1,0 +1,82 @@
+<div class="announcement-bar" style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="marquee-content" style="animation-duration: {{ section.settings.speed }}s;">
+    {%- for block in section.blocks -%}
+      <span>{{ block.settings.text }}</span>
+      {%- unless forloop.last -%}
+        <span>•</span>
+      {%- endunless -%}
+    {%- else -%}
+      <span>NEXT DROP IN 3 DAYS </span>
+      <span>•</span>
+      <span>FREE WORLDWIDE SHIPPING OVER $150</span>
+      <span>•</span>
+      <span>LIMITED RUNS - NO RESTOCKS</span>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FF2D00"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll Duration (Seconds)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "default": 25
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Announcement Text",
+          "default": "LIMITED RUNS - NO RESTOCKS"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "NEXT DROP IN 3 DAYS"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "FREE WORLDWIDE SHIPPING OVER $150"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "LIMITED RUNS - NO RESTOCKS"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,151 @@
+<section class="container" style="margin-top: {{ section.settings.margin_top }}rem; margin-bottom: {{ section.settings.margin_bottom }}rem;">
+  <div class="section-header">
+    <div>
+      {%- if section.settings.badge != blank -%}
+        <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">{{ section.settings.badge }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    </div>
+  </div>
+  
+  <div class="gear-matrix-layout">
+    <!-- Controls Pane -->
+    <div class="gear-matrix-controls">
+      <div class="gear-control-group">
+        <h4 class="gear-group-title">LAYER 01 // UPPER SHELL</h4>
+        <div class="gear-options-stack">
+          {%- assign upper_collection = collections[section.settings.upper_collection] -%}
+          {%- if upper_collection != blank and upper_collection.products.size > 0 -%}
+            {%- for prod in upper_collection.products limit: 5 -%}
+              <div class="gear-option-btn {% if forloop.first %}active{% endif %}" data-type="upper" data-id="{{ prod.variants.first.id }}" data-price="{{ prod.price | money_without_currency }}" data-gsm="{% if prod.metafields.custom.gsm %}{{ prod.metafields.custom.gsm }}{% else %}450{% endif %}" data-img="{{ prod.featured_image | image_url: width: 600 }}" onclick="selectGear('upper', this)">
+                <span class="gear-opt-name">{{ prod.title | upcase }}</span>
+                <span class="gear-opt-meta">{{ prod.price | money }} // {% if prod.metafields.custom.gsm %}{{ prod.metafields.custom.gsm }}{% else %}450{% endif %}GSM</span>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Placeholder fallback matching demo -->
+            <div class="gear-option-btn active" data-type="upper" data-id="1" data-price="120" data-gsm="450" data-img="{{ 'cyber_hoodie.png' | asset_url }}" onclick="selectGear('upper', this)">
+              <span class="gear-opt-name">CYBER HEAVYWEIGHT HOODIE</span>
+              <span class="gear-opt-meta">$120.00 // 450GSM</span>
+            </div>
+            <div class="gear-option-btn" data-type="upper" data-id="2" data-price="65" data-gsm="240" data-img="{{ 'cyber_tee.png' | asset_url }}" onclick="selectGear('upper', this)">
+              <span class="gear-opt-name">GLITCH GRAPHIC TEE</span>
+              <span class="gear-opt-meta">$65.00 // 240GSM</span>
+            </div>
+            <div class="gear-option-btn" data-type="upper" data-id="4" data-price="185" data-gsm="500" data-img="{{ 'cyber_jacket.png' | asset_url }}" onclick="selectGear('upper', this)">
+              <span class="gear-opt-name">METALLIC PUFFER JACKET</span>
+              <span class="gear-opt-meta">$185.00 // 500GSM</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="gear-control-group" style="margin-top: 2.5rem;">
+        <h4 class="gear-group-title">LAYER 02 // LOWER SHELL</h4>
+        <div class="gear-options-stack">
+          {%- assign lower_collection = collections[section.settings.lower_collection] -%}
+          {%- if lower_collection != blank and lower_collection.products.size > 0 -%}
+            {%- for prod in lower_collection.products limit: 5 -%}
+              <div class="gear-option-btn {% if forloop.first %}active{% endif %}" data-type="lower" data-id="{{ prod.variants.first.id }}" data-price="{{ prod.price | money_without_currency }}" data-gsm="{% if prod.metafields.custom.gsm %}{{ prod.metafields.custom.gsm }}{% else %}350{% endif %}" data-img="{{ prod.featured_image | image_url: width: 600 }}" onclick="selectGear('lower', this)">
+                <span class="gear-opt-name">{{ prod.title | upcase }}</span>
+                <span class="gear-opt-meta">{{ prod.price | money }} // {% if prod.metafields.custom.gsm %}{{ prod.metafields.custom.gsm }}{% else %}350{% endif %}GSM</span>
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Placeholder fallback matching demo -->
+            <div class="gear-option-btn active" data-type="lower" data-id="3" data-price="140" data-gsm="350" data-img="{{ 'cyber_cargo.png' | asset_url }}" onclick="selectGear('lower', this)">
+              <span class="gear-opt-name">TACTICAL UTILITY PANTS</span>
+              <span class="gear-opt-meta">$140.00 // 350GSM</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview Blueprint Frame -->
+    <div class="gear-matrix-preview">
+      <div class="hud-corners">
+        <div class="hud-corner top-left"></div>
+        <div class="hud-corner top-right"></div>
+        <div class="hud-corner bottom-left"></div>
+        <div class="hud-corner bottom-right"></div>
+      </div>
+      
+      <div class="gear-preview-header">
+        <span>SYSTEM: DETECTING GEAR COMBINATION</span>
+        <span id="gear-active-stats">TOTAL: $260.00 // 800GSM</span>
+      </div>
+      
+      <div class="gear-preview-split">
+        <div class="gear-preview-pane">
+          <span class="gear-pane-label">UPPER_SHELL</span>
+          <img id="gear-upper-img" src="{% if upper_collection != blank and upper_collection.products.size > 0 %}{{ upper_collection.products.first.featured_image | image_url: width: 600 }}{% else %}{{ 'cyber_hoodie.png' | asset_url }}{% endif %}" alt="Upper Preview">
+        </div>
+        <div class="gear-preview-pane" style="border-left: 1px solid var(--color-border);">
+          <span class="gear-pane-label">LOWER_SHELL</span>
+          <img id="gear-lower-img" src="{% if lower_collection != blank and lower_collection.products.size > 0 %}{{ lower_collection.products.first.featured_image | image_url: width: 600 }}{% else %}{{ 'cyber_cargo.png' | asset_url }}{% endif %}" alt="Lower Preview">
+        </div>
+      </div>
+
+      <div class="gear-preview-footer">
+        <button class="btn btn-primary btn-full" onclick="addGearBundle()">SECURE FULL COMBINATION // ADD BUNDLE</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gear Customizer Matrix",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Tagline",
+      "default": "GEAR BUILDER"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "SHIBUYA GEAR SELECTOR MATRIX // 03"
+    },
+    {
+      "type": "collection",
+      "id": "upper_collection",
+      "label": "Upper Shell Collection",
+      "info": "Products in this collection represent jackets, tees, hoodies"
+    },
+    {
+      "type": "collection",
+      "id": "lower_collection",
+      "label": "Lower Shell Collection",
+      "info": "Products in this collection represent pants, shorts, cargo"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom (rem)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gear Customizer Matrix",
+      "category": "Interactive"
+    }
+  ]
+}
+{% endschema %}

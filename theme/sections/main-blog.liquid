@@ -1,0 +1,95 @@
+<main class="container" style="margin-bottom: 8rem;">
+  <!-- Breadcrumbs navigation -->
+  <nav class="breadcrumbs-nav" style="margin-bottom: 0;">
+    <a href="{{ routes.root_url }}" data-translate="home">HOME</a>
+    <span class="breadcrumbs-separator">/</span>
+    <span>BLOG ARCHIVES</span>
+  </nav>
+
+  <div class="page-header" style="text-align: center; margin-top: 2rem; margin-bottom: 3.5rem;">
+    <span class="badge badge-danger" style="margin-bottom: 1rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">TRANSMISSION ARCHIVE</span>
+    <h1 class="page-title" style="font-size: 3.8rem; color: var(--color-primary); margin-bottom: 1rem;">{{ blog.title | default: 'BLOG ARCHIVES' }}</h1>
+    <p style="color: var(--color-text-muted);">Decoupled thoughts, structural designs, and fabric manipulation manifestos from Shibuya grid networks.</p>
+  </div>
+
+  <!-- Blog Posts Grid -->
+  {%- paginate blog.articles by 6 -%}
+    <div class="blog-posts-grid">
+      {%- for article in blog.articles -%}
+        <article class="blog-post-card">
+          <div class="blog-post-img-wrapper">
+            {%- if article.image -%}
+              <img src="{{ article.image | image_url: width: 800 }}" alt="{{ article.title | escape }}">
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          <div class="blog-post-body">
+            <div class="blog-post-date">[ TRANSMISSION // {{ article.published_at | date: '%Y-%m-%d' }} ]</div>
+            <h3 class="blog-post-title">{{ article.title }}</h3>
+            <p class="blog-post-excerpt">
+              {{ article.excerpt_or_content | strip_html | truncatewords: 24 }}
+            </p>
+            <a href="{{ article.url }}" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+          </div>
+        </article>
+      {%- else -%}
+        <!-- Fallback mock cards if no articles exist in the shop yet -->
+        <article class="blog-post-card">
+          <div class="blog-post-img-wrapper">
+            <img src="{{ 'hero.png' | asset_url }}" alt="Tokyo Brutalism Architecture Silhouette">
+          </div>
+          <div class="blog-post-body">
+            <div class="blog-post-date">[ TRANSMISSION // 2026-06-15 ]</div>
+            <h3 class="blog-post-title">Tokyo Brutalism: Architectural Influences on Silhouette Design</h3>
+            <p class="blog-post-excerpt">
+              An in-depth inquiry into how concrete curves, neon scaffolding grids, and structural brutalist grids in metropolitan Tokyo direct our oversized boxy garment patterns.
+            </p>
+            <a href="#" onclick="event.preventDefault(); alert('TRANSMISSION ARCHIVE DETECTED // MEMBERS PASSWORD DECRYPT REQUIRED FOR FULL READ');" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+          </div>
+        </article>
+        
+        <article class="blog-post-card">
+          <div class="blog-post-img-wrapper">
+            <img src="{{ 'lookbook.png' | asset_url }}" alt="Heavy Cotton Wash process textures">
+          </div>
+          <div class="blog-post-body">
+            <div class="blog-post-date">[ TRANSMISSION // 2026-06-10 ]</div>
+            <h3 class="blog-post-title">Behind the Wash: Crafting 450GSM Organic Cotton Fleece</h3>
+            <p class="blog-post-excerpt">
+              Tracing our sulphur-pigment wash cycle from the organic cotton mills in Okayama. How we manipulate edge highlighting and soft broken-in textures.
+            </p>
+            <a href="#" onclick="event.preventDefault(); alert('TRANSMISSION ARCHIVE DETECTED // MEMBERS PASSWORD DECRYPT REQUIRED FOR FULL READ');" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+          </div>
+        </article>
+        
+        <article class="blog-post-card">
+          <div class="blog-post-img-wrapper">
+            <img src="{{ 'cyber_hero.png' | asset_url }}" alt="Techwear futuristic neon fashion design">
+          </div>
+          <div class="blog-post-body">
+            <div class="blog-post-date">[ TRANSMISSION // 2026-06-05 ]</div>
+            <h3 class="blog-post-title">The Future of Hype: Techwear and Decentralized Releases</h3>
+            <p class="blog-post-excerpt">
+              A speculation on how small-run digital access coordinates, localized audio drops, and cryptography pins will reshape release drops and street style.
+            </p>
+            <a href="#" onclick="event.preventDefault(); alert('TRANSMISSION ARCHIVE DETECTED // MEMBERS PASSWORD DECRYPT REQUIRED FOR FULL READ');" class="btn btn-outline" style="align-self: flex-start; font-size: 0.72rem; padding: 0.6rem 1rem;">DECRYPT ARTICLE</a>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 4rem;">
+        {{ paginate | default_pagination }}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</main>
+
+{% schema %}
+{
+  "name": "Blog Grid",
+  "settings": []
+}
+{% endschema %}

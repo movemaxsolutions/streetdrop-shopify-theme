@@ -1,0 +1,106 @@
+<main class="container">
+  <!-- Breadcrumbs navigation -->
+  <nav class="breadcrumbs-nav">
+    <a href="{{ routes.root_url }}" data-translate="home">HOME</a>
+    <span class="breadcrumbs-separator">/</span>
+    <span data-translate="shop_all">SHOP ALL</span>
+  </nav>
+
+  <div class="page-header" style="text-align: left; margin-top: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem;">
+    <span class="badge badge-danger" style="margin-bottom: 0.5rem; background-color: var(--color-primary); color: #000; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.5rem;">CAPSULE 01 // VOLT</span>
+    <h1 class="page-title" style="font-size: 3.5rem; margin-bottom: 0.5rem; font-family: var(--font-display); font-weight: 800; text-transform: uppercase;">{{ collection.title | default: 'CYBER COLLECTION DROPS' }}</h1>
+    {%- if collection.description != blank -%}
+      <p style="color: var(--color-text-muted); font-size: 1.05rem;">{{ collection.description }}</p>
+    {%- else -%}
+      <p style="color: var(--color-text-muted); font-size: 1.05rem;">Explore details and remaining stocks of our limited series runs.</p>
+    {%- endif -%}
+  </div>
+
+  <div class="collection-layout">
+    <!-- Sidebar Filters -->
+    <aside class="filters-sidebar">
+      <div class="filter-group">
+        <h4 class="filter-title">CATEGORIES</h4>
+        <ul class="filter-list">
+          <li class="filter-item">
+            <input type="checkbox" value="OUTERWEAR" id="filter-outerwear" class="shopify-collection-filter-checkbox">
+            <label for="filter-outerwear" style="cursor: pointer; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">OUTERWEAR // JACKETS</label>
+          </li>
+          <li class="filter-item">
+            <input type="checkbox" value="TOPS" id="filter-tops" class="shopify-collection-filter-checkbox">
+            <label for="filter-tops" style="cursor: pointer; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">TOPS // HOODIES & TEES</label>
+          </li>
+          <li class="filter-item">
+            <input type="checkbox" value="BOTTOMS" id="filter-bottoms" class="shopify-collection-filter-checkbox">
+            <label for="filter-bottoms" style="cursor: pointer; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">BOTTOMS // CARGO PANTS</label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <h4 class="filter-title">SIZES</h4>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
+          <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface); cursor: pointer; text-align: center;">S</div>
+          <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface); cursor: pointer; text-align: center;">M</div>
+          <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface); cursor: pointer; text-align: center;">L</div>
+          <div class="swatch" style="padding: 0.5rem 0; min-width: auto; background-color: var(--color-surface); cursor: pointer; text-align: center;">XL</div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4 class="filter-title">STOCK STATE</h4>
+        <ul class="filter-list">
+          <li class="filter-item">
+            <input type="checkbox" id="filter-instock">
+            <label for="filter-instock" style="cursor: pointer; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">IN STOCK ONLY</label>
+          </li>
+          <li class="filter-item">
+            <input type="checkbox" id="filter-outofstock">
+            <label for="filter-outofstock" style="cursor: pointer; margin-left: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem;">OUT OF STOCK</label>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Collection Grid -->
+    <div>
+      <div class="collection-toolbar">
+        <div class="collection-count">SHOWING {{ collection.products_count }} PRODUCTS</div>
+        <div class="sort-selector">
+          <select id="collection-sort" onchange="location = this.value;">
+            {%- for option in collection.sort_options -%}
+              {%- assign sort_url = '?sort_by=' | append: option.value -%}
+              <option value="{{ sort_url }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                SORT: {{ option.name | upcase }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+
+      {%- paginate collection.products by 9 -%}
+        <div class="product-grid" style="grid-template-columns: repeat(3, 1fr);">
+          {%- for product in collection.products -%}
+            {%- render 'product-card', product: product -%}
+          {%- else -%}
+            <p style="font-family: var(--font-mono); font-size: 0.9rem; color: var(--color-text-muted);">NO PRODUCTS FOUND IN THIS COLLECTION.</p>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 4rem;">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</main>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}
+

@@ -1,0 +1,138 @@
+<section class="hero-banner-full" id="hero-slideshow" 
+  style="background-image: url('{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 2000 }}{% else %}{{ 'lookbook.png' | asset_url }}{% endif %}');"
+  data-slide-0="{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 2000 }}{% else %}{{ 'lookbook.png' | asset_url }}{% endif %}"
+  data-slide-1="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 2000 }}{% else %}{{ 'hero_earthy.png' | asset_url }}{% endif %}"
+  data-slide-2="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 2000 }}{% else %}{{ 'cyber_hero.png' | asset_url }}{% endif %}">
+  
+  <div class="hero-banner-overlay"></div>
+  <div class="laser-line"></div>
+  
+  <div class="container hero-banner-content">
+    <!-- HUD view corners brackets frame -->
+    <div class="hud-corners">
+      <div class="hud-corner top-left"></div>
+      <div class="hud-corner top-right"></div>
+      <div class="hud-corner bottom-left"></div>
+      <div class="hud-corner bottom-right"></div>
+    </div>
+
+    <div class="hero-system-log" style="justify-content: center; margin-bottom: 2rem;">
+      <div class="system-dot"></div>
+      <span>{{ section.settings.system_log | default: 'SYSTEM: ONLINE // TOKYO ARCHIVE [35.6580° N, 139.7016° E]' }}</span>
+    </div>
+
+    <h1>{{ section.settings.heading | default: 'Muted Tones.<br><span class="text-outline-glitch">Meticulous Cuts.</span>' }}</h1>
+    <p>{{ section.settings.subheading | default: 'Unmatched design coordinates meet premium streetwear drop culture. Bold, limited, and never restocked.' }}</p>
+
+    {%- if section.settings.show_timer -%}
+      <div class="countdown-box" id="countdown">
+        <div class="countdown-item">
+          <span class="countdown-number" id="days">03</span>
+          <span class="countdown-label">DAYS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours">06</span>
+          <span class="countdown-label">HRS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="mins">00</span>
+          <span class="countdown-label">MINS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="secs">00</span>
+          <span class="countdown-label">SECS</span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="hero-actions-row">
+      <a href="{{ section.settings.btn_link | default: '/collections/all' }}" class="btn btn-primary" data-translate="explore">{{ section.settings.btn_text | default: 'EXPLORE RELEASES' }}</a>
+      {%- if section.settings.btn_text_2 != blank -%}
+        <a href="{{ section.settings.btn_link_2 | default: '/pages/about' }}" class="btn btn-outline" data-translate="manifesto">{{ section.settings.btn_text_2 }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- Slideshow indicators -->
+  <div class="hero-slideshow-dots">
+    <div class="slideshow-dot active" onclick="setHeroSlide(0)"></div>
+    <div class="slideshow-dot" onclick="setHeroSlide(1)"></div>
+    <div class="slideshow-dot" onclick="setHeroSlide(2)"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image (Slide 1)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Background Image (Slide 2)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Background Image (Slide 3)"
+    },
+    {
+      "type": "text",
+      "id": "system_log",
+      "label": "System log line",
+      "default": "SYSTEM: ONLINE // TOKYO ARCHIVE [35.6580° N, 139.7016° E]"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Title",
+      "default": "Muted Tones.<br><span class=\"text-outline-glitch\">Meticulous Cuts.</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading Paragraph",
+      "default": "Unmatched design coordinates meet premium streetwear drop culture. Bold, limited, and never restocked."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer",
+      "label": "Show Drop Countdown",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text 1",
+      "default": "EXPLORE RELEASES"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link 1"
+    },
+    {
+      "type": "text",
+      "id": "btn_text_2",
+      "label": "Button Text 2",
+      "default": "THE MANIFESTO"
+    },
+    {
+      "type": "url",
+      "id": "btn_link_2",
+      "label": "Button Link 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}
+

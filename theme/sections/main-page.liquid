@@ -1,0 +1,28 @@
+<main class="container" style="margin-top: 3rem; margin-bottom: 8rem;">
+
+  <!-- Breadcrumbs -->
+  <nav class="breadcrumbs-nav">
+    <a href="{{ routes.root_url }}" data-translate="home">HOME</a>
+    <span class="breadcrumbs-separator">/</span>
+    <span>{{ page.title | upcase }}</span>
+  </nav>
+
+  <!-- Page Header -->
+  <div style="margin-top: 2rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 2rem;">
+    <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-primary); letter-spacing: 0.2em; display: block; margin-bottom: 0.75rem;">[ ARCHIVE // PAGE TRANSMISSION ]</span>
+    <h1 style="font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.85; color: #fff; letter-spacing: -0.05em;">{{ page.title | upcase }}</h1>
+  </div>
+
+  <!-- Page Content -->
+  <div class="rte" style="max-width: 900px;">
+    {{ page.content }}
+  </div>
+
+</main>
+
+{% schema %}
+{
+  "name": "Page Content",
+  "settings": []
+}
+{% endschema %}
